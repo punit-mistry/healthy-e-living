@@ -204,3 +204,62 @@ page is brand new, so most of this year's value is the Instagram funnel, not
 search. Its search value is next Diwali, when the URL has a year of history —
 which is why the URL is `/diwali-detox` and not a dated slug. Refresh the copy
 and bump `detoxPlan.updated` each year rather than creating a new page.
+
+---
+
+## 6. Round 2 (2026-12-12): enquiry growth, 10 → 20 a week
+
+Goal: double WhatsApp enquiries. Branch `seo/enquiry-growth`. Changes are in
+the code; nothing here needs a new page or an invented fact.
+
+### What changed on the site
+
+| Change | Why it should lift enquiries |
+|---|---|
+| **26 retired blog URLs re-pointed** from `/blog` to the page that covers the topic (sweets/sugar → diabetes, oils/salt → heart health, fatty liver → weight loss, chickpea/sattu → protein article, buttermilk/yogurt → gut health, menopause → bone health, telehealth → online consultation). `lib/legacy-redirects.mjs` | Redirects to a near-empty listing are soft 404s, so their history was discarded. Topical targets can inherit some of it and land visitors somewhere they can book. `sugar-free-indian-dessert-recipes` (26 impr.) was the largest. |
+| **Area pages for Borivali, Kandivali, Kandivali West, Malad, Andheri, Andheri West, Navi Mumbai** now have West/East neighbourhood lists, area-specific FAQs and hand-picked nearest areas. `data/locations.ts` | Section 4 P1 items 4–5. These pages sit at positions 7–20 for the queries in Bucket A, and the West/East lists match the `borivali west` / `kandivali west` / `andheri west` queries. |
+| **Keyword-led titles and H1s** on area pages inside Mumbai ("Dietitian & Nutritionist in Borivali"); Navi Mumbai's title leads with PCOD & diabetes. Thane/Raigad areas keep "for", since in-person sessions are in Mumbai. | They match the exact queries at positions 7–20, where a title change can still win clicks. |
+| **Fees FAQ** on every area page, generated from `pricingPlans`. | People searching for a local dietitian want to know the price before they message. The fees are already public on `/pricing`; this answers the question on the page they landed on. |
+| **Tap-to-call link** under the hero CTA on every area and service page, plus an area-named closing CTA ("Looking for a dietitian in Borivali?"). | Some local searchers would rather call than WhatsApp. The phone number was only on `/contact`. |
+| **Floating WhatsApp button is page-aware**: on a service or area page it pre-fills the same opening line as that page's CTA; label is "Ask Irika". | Removes the empty-chat-box step on the button most mobile visitors tap, and every enquiry arrives saying which area or condition it's about. |
+| **Service pages link to the area pages** ("PCOS support near you" → Dietitian in Borivali, Malad, ...). Corporate title names Mumbai. | 20 service pages now pass internal links to the area pages closest to page 1. |
+
+Not changed on purpose: no `LocalBusiness` markup (no published address), no
+review/rating markup, no new area pages, no sitemap `priority` (Google ignores it).
+
+### What the owner must do (these matter more than the code)
+
+1. **Google Business Profile** (section 4, item 2 — still not done). For
+   "dietitian in borivali / andheri / near me" the map pack takes most clicks,
+   and only a profile can appear there. It needs a real address Google can
+   verify. If sessions happen at home or at the client's place, set it up as a
+   *service-area business* (address hidden; areas: Borivali, Kandivali, Malad,
+   Andheri, Dahisar, Mumbai). Then tell us the address/area so the site can
+   say so truthfully (`docs/client-verification.md` items 17 and 30).
+2. **Google reviews.** After each programme ends well, send the review link
+   on WhatsApp. Real reviews on the profile are among the strongest local
+   ranking signals. Do not put them in the site's structured data.
+3. **Weekly GBP posts**: one tip or offer a week, linking to the matching
+   area or service page, e.g. `/locations/borivali` or `/services/pcos-diet`.
+4. **Review the five journal articles and the balanced-plate guide**
+   (`docs/client-verification.md` §5). All five are `noindex` until then, and
+   **73 retired blog URLs redirect into them**, including
+   `roti-vs-paratha-vs-naan` (position 9.6). Signing them off
+   unlocks more URLs at once than anything else on this list.
+5. **Rewrite the top legacy articles at their original URLs** (section 2):
+   roti/paratha/naan, poha, upma, saffron, halwa, raisins, besan, cardamom.
+   Irika has to write or approve each one. Once one exists, remove its slug
+   from the redirects.
+6. **Retire the Diwali popup.** The homepage still shows the Diwali offer in
+   December; a stale offer costs trust. The `retire-diwali-popup` branch
+   already exists. Decide whether to merge it, or set `diwaliOffer.active: false`
+   in `lib/site.ts`.
+7. **Backlinks**: two or three real local links (a housing-society newsletter,
+   a Borivali/Kandivali gym, a gynaecologist or physio you refer with), per
+   `docs/backlink-strategy.md`. Bucket B needs them.
+8. **After deploy**: Search Console → URL Inspection → *Request indexing* for
+   `/locations/borivali`, `/locations/malad`, `/locations/andheri`,
+   `/locations/kandivali`, `/locations/navi-mumbai`; resubmit the sitemap.
+9. **Measure**: ask every new enquiry "how did you find me?" and keep a weekly
+   tally next to the Vercel `whatsapp_click` / `phone_click` counts. That's
+   the only way to tell whether 10 → 20 came from search, Instagram or GBP.
