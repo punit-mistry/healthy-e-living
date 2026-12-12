@@ -102,7 +102,7 @@ export function absoluteUrl(path = "/"): string {
  * offer so it can be honoured by hand. Set `active: false` to retire it.
  */
 export const diwaliOffer = {
-  active: true,
+  active: false,
   label: "Diwali special",
   title: "One-time consultation",
   regularPrice: 2000,
