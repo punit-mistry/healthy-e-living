@@ -1,21 +1,15 @@
-import WhatsAppIcon from "@/components/ui-kit/WhatsAppIcon"
-import { waUrl } from "@/lib/whatsapp"
+import { isOnlineOnly, locations } from "@/data/locations"
+import { services } from "@/data/services"
+import FloatingWhatsAppLink from "./FloatingWhatsAppLink"
 
-/** Always-available WhatsApp shortcut. A plain link: works without JavaScript. */
+// Only names cross to the client, not the full service and location data.
+const serviceNames = Object.fromEntries(services.map((s) => [s.slug, s.name]))
+const locationNames = Object.fromEntries(locations.map((l) => [l.slug, [l.name, isOnlineOnly(l)] as [string, boolean]]))
+
+/**
+ * Always-available WhatsApp shortcut. Rendered on the server as a plain link
+ * (works without JavaScript); the message adapts to the current page.
+ */
 export default function FloatingWhatsApp() {
-  return (
-    <a
-      href={waUrl("default")}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-track="whatsapp_click"
-      data-track-location="floating_button"
-      className="no-print fixed bottom-4 right-4 z-40 inline-flex h-14 items-center gap-2 rounded-full bg-green pl-4 pr-5 font-bold text-cream shadow-[0_3px_0_0_var(--color-green-deep),0_14px_30px_-12px_rgb(37_45_39/0.55)] transition-transform duration-200 hover:-translate-y-0.5 sm:bottom-6 sm:right-6"
-    >
-      <WhatsAppIcon className="h-6 w-6" />
-      <span>
-        Chat<span className="hidden sm:inline"> on WhatsApp</span>
-      </span>
-    </a>
-  )
+  return <FloatingWhatsAppLink services={serviceNames} locations={locationNames} />
 }

@@ -8,11 +8,12 @@ import PageHero from "@/components/sections/PageHero"
 import FaqList from "@/components/ui-kit/FaqList"
 import JsonLd from "@/components/ui-kit/JsonLd"
 import WhatsAppIcon from "@/components/ui-kit/WhatsAppIcon"
-import { getLocationBySlug, getNearbyLocations, isOnlineOnly, locations, type LocationInfo } from "@/data/locations"
+import { getLocationBySlug, getNearbyLocations, isOnlineOnly, isWithinMumbai, locations, type LocationInfo } from "@/data/locations"
 import { getServiceBySlug } from "@/data/services"
 import { faqEntities, ids, pageMetadata, webPageJson } from "@/lib/seo"
-import { absoluteUrl, consultationFormat, contact, serviceArea } from "@/lib/site"
-import { waUrlWithText } from "@/lib/whatsapp"
+import { formatInr } from "@/lib/format"
+import { absoluteUrl, consultationFormat, contact, pricingPlans, serviceArea } from "@/lib/site"
+import { waUrlForLocation } from "@/lib/whatsapp"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -45,28 +46,42 @@ function copyFor(location: LocationInfo) {
       eyebrow: "Mumbai",
     }
   }
+  // Keyword-led ("in") only within Mumbai's city limits, where in-person
+  // sessions happen; Thane and Raigad areas keep "for".
+  const within = isWithinMumbai(location)
   return {
-    title: `Dietitian & Nutritionist for ${name}`,
-    h1: `A dietitian for ${name}`,
+    title: location.local?.title ?? `Dietitian & Nutritionist ${within ? "in" : "for"} ${name}`,
+    h1: within ? `Your dietitian in ${name}, online or in person` : `A dietitian for ${name}`,
     description: `Looking for a dietitian in ${name}? Online consultations from home, or in-person sessions at a mutually convenient place, with clinical dietitian Irika Goyal.`,
     lede: `Talk online from home in ${name}, or meet in person at a mutually convenient place, agreed when you book.`,
     eyebrow: location.district === "Thane" || location.district === "Raigad" ? "Mumbai region" : "Mumbai",
   }
 }
 
+/** Programme fees from lib/site, so this answer can never drift from the pricing page. */
+const feesFaq = {
+  question: "How much does it cost?",
+  answer: `Programmes are ${pricingPlans.map((p) => `${formatInr(p.price)} for ${p.name}`).join(", ")}, each with your personalised plan and follow-ups. Fees are confirmed on WhatsApp before anything is booked.`,
+}
+
 function faqsFor(location: LocationInfo) {
   const { name } = location
+  const local = location.local?.faqs ?? []
   if (isOnlineOnly(location)) {
     return [
+      ...local,
       { question: `Can I consult a dietitian online from ${name}?`, answer: `Yes. Consultations happen over video, so you can join from home or work in ${name}. Your plan is shared digitally, and follow-ups happen online too.` },
       { question: "Which time zone are sessions in?", answer: `Sessions are scheduled in Indian Standard Time (IST), ${contact.hours}. You'll be offered slots to choose from when you message.` },
       { question: "Will the plan suit my local food?", answer: `Yes. Plans are built around what you actually eat — including the dishes you cook at home in ${name}, eating out and festivals.` },
+      feesFaq,
     ]
   }
   return [
+    ...local,
     { question: `Do you offer in-person consultations near ${name}?`, answer: `In-person sessions are held at a mutually convenient place, agreed when you book. Many people in ${name} also choose online sessions to save travel time.` },
     { question: "How long is the first consultation?", answer: `Usually ${consultationFormat.initial}, online or in person. Follow-ups usually take ${consultationFormat.followUp}.` },
     { question: "How do I book?", answer: "Send a WhatsApp message with a line about what you'd like help with. You'll get available times and current fees before anything is booked." },
+    feesFaq,
   ]
 }
 
@@ -100,7 +115,7 @@ export default async function LocationPage({ params }: Props) {
     { name: "Areas we serve", path: "/locations" },
     { name: location.name, path },
   ]
-  const wa = waUrlWithText(`Hi Irika! I'm based in ${location.name} and I'd like to know more about ${online ? "an online" : "a"} nutrition consultation.`)
+  const wa = waUrlForLocation(location.name, online)
 
   return (
     <>
@@ -138,6 +153,13 @@ export default async function LocationPage({ params }: Props) {
             How it works
           </Link>
         </div>
+        <p className="mt-4 text-sm text-ink-soft">
+          Or call{" "}
+          <a href={`tel:${contact.phoneE164}`} data-track="phone_click" data-track-location={`location_${slug}`} className="font-semibold text-ink underline underline-offset-4">
+            {contact.phoneDisplay}
+          </a>{" "}
+          · {contact.hours}
+        </p>
         {parent && (
           <p className="mt-6 text-ink-soft">
             Part of{" "}
@@ -165,6 +187,22 @@ export default async function LocationPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            {location.local.neighbourhoods && (
+              <div className="mt-14 border-t border-cream/25 pt-10">
+                <h3 className="text-display-s text-butter">Areas in and around {location.name}</h3>
+                <p className="mt-2 max-w-2xl text-cream/85">
+                  Online sessions work from anywhere here; in-person sessions are at a mutually convenient place, agreed when you book.
+                </p>
+                <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                  {location.local.neighbourhoods.map((g) => (
+                    <div key={g.label}>
+                      <h4 className="font-display text-lg font-bold">{g.label}</h4>
+                      <p className="mt-1 text-cream/85">{g.places.join(" · ")}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -203,17 +241,18 @@ export default async function LocationPage({ params }: Props) {
 
       <section aria-labelledby="popular-title" className="wrap pb-16 sm:pb-20">
         <h2 id="popular-title" className="text-display-m">
-          What people in {location.name} often ask about
+          {online ? `Online nutrition support for ${location.name}` : `Nutrition support in ${location.name}`}
         </h2>
+        <p className="mt-3 max-w-2xl text-ink-soft">Common reasons people get in touch:</p>
         <ul className="mt-8 grid gap-x-8 border-t-2 border-ink sm:grid-cols-2">
           {popular.map((s, i) => (
             <li key={s.slug} className="border-b-2 border-ink">
               <Link href={`/services/${s.slug}`} className="group flex items-center gap-4 py-4">
                 <ArtIcon name={s.art} tone={i} className="h-12 w-12 flex-none" />
-                <span>
-                  <span className="block font-display text-xl font-bold group-hover:text-green">{s.name}</span>
+                <div>
+                  <h3 className="block font-display text-xl font-bold group-hover:text-green">{s.name}</h3>
                   <span className="text-sm text-ink-soft">{s.summary}</span>
-                </span>
+                </div>
               </Link>
             </li>
           ))}
@@ -254,7 +293,15 @@ export default async function LocationPage({ params }: Props) {
         </section>
       )}
 
-      <CtaBand waHref={wa} location={`location_${slug}`} />
+      <CtaBand
+        waHref={wa}
+        location={`location_${slug}`}
+        title={
+          <>
+            Looking for a dietitian {online ? "online from" : "in"} <span className="em">{location.name}</span>?
+          </>
+        }
+      />
     </>
   )
 }

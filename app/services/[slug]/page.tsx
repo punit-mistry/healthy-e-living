@@ -12,9 +12,10 @@ import FaqList from "@/components/ui-kit/FaqList"
 import JsonLd from "@/components/ui-kit/JsonLd"
 import WhatsAppIcon from "@/components/ui-kit/WhatsAppIcon"
 import { getArticlesBySlugs } from "@/data/articles"
+import { featuredMumbaiAreas } from "@/data/locations"
 import { getRelatedServices, getServiceBySlug, serviceCategories, services, topicFor } from "@/data/services"
 import { faqEntities, ids, pageMetadata, webPageJson } from "@/lib/seo"
-import { absoluteUrl, consultationFormat, person, serviceArea } from "@/lib/site"
+import { absoluteUrl, consultationFormat, contact, person, serviceArea } from "@/lib/site"
 import { waUrlForService } from "@/lib/whatsapp"
 
 interface Props {
@@ -121,6 +122,13 @@ export default async function ServicePage({ params }: Props) {
             How it works
           </Link>
         </div>
+        <p className="mt-4 text-sm text-ink-soft">
+          Or call{" "}
+          <a href={`tel:${contact.phoneE164}`} data-track="phone_click" data-track-location={`service_${slug}`} className="font-semibold text-ink underline underline-offset-4">
+            {contact.phoneDisplay}
+          </a>{" "}
+          · {contact.hours}
+        </p>
       </PageHero>
 
       {/* Who it's for / what we work on */}
@@ -267,6 +275,30 @@ export default async function ServicePage({ params }: Props) {
               </div>
             )}
           </div>
+        </section>
+      )}
+
+      {/* Area hubs: links service pages to the local pages that rank for "dietitian in <area>" */}
+      {service.category !== "formats" && (
+        <section aria-labelledby="areas-title" className="wrap pt-16">
+          <h2 id="areas-title" className="text-display-s">
+            {service.shortName} support near you
+          </h2>
+          <p className="mt-2 max-w-2xl text-ink-soft">Online from anywhere in India, or in person in Mumbai at a mutually convenient place.</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {featuredMumbaiAreas.map((l) => (
+              <li key={l.slug}>
+                <Link href={`/locations/${l.slug}`} className="chip">
+                  Dietitian in {l.name}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/services/online-consultation" className="chip">
+                Online across India →
+              </Link>
+            </li>
+          </ul>
         </section>
       )}
 
