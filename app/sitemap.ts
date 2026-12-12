@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/faq"),
     page("/contact"),
     page("/locations"),
-    ...locations.filter((l) => l.indexable).map((l) => page(`/locations/${l.slug}`)),
+    ...locations.filter((l) => l.indexable).map((l) => page(`/locations/${l.slug}`, l.local?.updated)),
     page("/privacy"),
     page("/terms"),
     page("/medical-disclaimer"),

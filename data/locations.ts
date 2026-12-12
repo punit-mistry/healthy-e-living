@@ -15,6 +15,8 @@
  *   about local clients, results or rankings.
  */
 
+import type { Faq } from "./services"
+
 export type District = "Mumbai City" | "Mumbai Suburban" | "Thane" | "Raigad" | "India"
 
 export interface LocalContent {
@@ -22,6 +24,16 @@ export interface LocalContent {
   tips: { title: string; body: string }[]
   /** Service slugs to feature, when local search demand differs from the default. */
   services?: string[]
+  /** Title override (without the site suffix, ≤ 47 characters) for areas with specific search demand. */
+  title?: string
+  /** Well-known localities in the area, grouped (e.g. by West/East). Geography only — no claims. */
+  neighbourhoods?: { label: string; places: string[] }[]
+  /** Questions that only make sense for this area, shown before the standard ones. */
+  faqs?: Faq[]
+  /** Geographically closest areas, listed first under "Nearby areas". */
+  nearby?: string[]
+  /** When this area's copy last changed meaningfully (YYYY-MM-DD), for the sitemap. */
+  updated?: string
 }
 
 export interface LocationInfo {
@@ -110,6 +122,16 @@ const local: Record<string, LocalContent> = {
       { title: "Western line days", body: "Long rides into town mean breakfast on the go and lunch from a dabba. We build both to keep you full through the commute." },
       { title: "Gujarati and Maharashtrian kitchens", body: "Thepla, dhokla, poha, varan-bhaat — the dishes many Borivali homes cook every day stay on the menu, with smarter portions and pairings." },
     ],
+    neighbourhoods: [
+      { label: "Borivali West", places: ["IC Colony", "Shimpoli", "Gorai", "Chikuwadi", "Eksar", "LIC Colony"] },
+      { label: "Borivali East", places: ["Magathane", "Devipada", "Daulat Nagar", "Rajendra Nagar", "Kajupada"] },
+    ],
+    faqs: [
+      { question: "Is there a clinic in Borivali?", answer: "There's no walk-in clinic. In-person sessions are held at a mutually convenient place, agreed when you book, and many people in Borivali choose online sessions to skip the travel altogether." },
+      { question: "Do you see clients from both Borivali West and Borivali East?", answer: "Yes. Online sessions work from anywhere in Borivali West or East, and for in-person sessions we agree a mutually convenient place when you book." },
+    ],
+    nearby: ["dahisar", "kandivali", "kandivali-west", "kandivali-east", "malad", "mira-road", "bhayander", "goregaon"],
+    updated: "2026-12-12",
   },
   kandivali: {
     intro: "Kandivali is busy family territory — school runs, tuition timings and a commute for most of the household. The best plan is one the whole family can share.",
@@ -118,6 +140,16 @@ const local: Record<string, LocalContent> = {
       { title: "School tiffins", body: "Quick, packable tiffin ideas that children actually eat, without relying on packaged snacks." },
       { title: "Evening snack lanes", body: "Local snack stalls are part of the fun. We plan for the occasional plate rather than banning it." },
     ],
+    neighbourhoods: [
+      { label: "Kandivali West", places: ["Charkop", "Mahavir Nagar", "Dahanukarwadi", "Irani Wadi"] },
+      { label: "Kandivali East", places: ["Thakur Village", "Thakur Complex", "Lokhandwala Township", "Akurli", "Samta Nagar"] },
+    ],
+    faqs: [
+      { question: "Can one plan work for my whole family?", answer: "Usually, yes. We build one family menu and adjust portions and swaps for each person — a parent with diabetes, a growing child and you — instead of cooking separate meals." },
+      { question: "Do you see clients from both Kandivali West and East?", answer: "Yes. Online sessions work from anywhere in Kandivali, and for in-person sessions we agree a mutually convenient place when you book." },
+    ],
+    nearby: ["kandivali-west", "kandivali-east", "borivali", "malad", "dahisar", "goregaon", "andheri", "mira-road"],
+    updated: "2026-12-12",
   },
   "kandivali-west": {
     intro: "From Charkop's residential sectors to the evening food stalls around Mahavir Nagar, Kandivali West is busy, family-centred and full of temptation after dark.",
@@ -126,6 +158,9 @@ const local: Record<string, LocalContent> = {
       { title: "Family kitchens", body: "Many homes cook for several generations at once. We adapt one family menu instead of asking you to cook separately." },
       { title: "Link Road commutes", body: "Traffic-heavy drives and long rides make meal timing slip. We plan breakfasts and snacks that travel well." },
     ],
+    neighbourhoods: [{ label: "Kandivali West", places: ["Charkop", "Mahavir Nagar", "Dahanukarwadi", "Irani Wadi"] }],
+    nearby: ["kandivali", "kandivali-east", "borivali", "malad", "dahisar", "goregaon"],
+    updated: "2026-12-12",
   },
   "kandivali-east": {
     intro: "Kandivali East's townships — Thakur Village, Lokhandwala Township and around — mix college students, young professionals and families along the Western Express Highway.",
@@ -142,6 +177,16 @@ const local: Record<string, LocalContent> = {
       { title: "Food-court weekends", body: "Mall outings don't have to undo the week. A few simple rules make food courts and restaurants easy to navigate." },
       { title: "Late shifts", body: "If you work evening or night shifts, meal timing matters as much as meal content. We plan around your hours." },
     ],
+    neighbourhoods: [
+      { label: "Malad West", places: ["Evershine Nagar", "Marve Road", "Orlem", "Malvani", "Mindspace", "Chincholi Bunder"] },
+      { label: "Malad East", places: ["Kurar Village", "Pathanwadi", "Dindoshi"] },
+    ],
+    faqs: [
+      { question: "I eat lunch at the office most days. Can the plan work with that?", answer: "Yes. We look at what's actually available near your desk — canteen, cafeteria or order-in — and pick the best options from it, rather than assuming you'll carry a dabba every day." },
+      { question: "I work late or night shifts. Can sessions fit around that?", answer: "Sessions run Monday to Saturday, by appointment, online or in person at a mutually convenient place — and the plan itself is built around your shift timings rather than a nine-to-five day." },
+    ],
+    nearby: ["kandivali", "goregaon", "borivali", "andheri", "andheri-west", "kandivali-west", "kandivali-east", "dahisar"],
+    updated: "2026-12-12",
   },
   goregaon: {
     intro: "From studio shoots to office towers along the highway, Goregaon keeps unusual hours. Nutrition needs to flex with your schedule.",
@@ -158,6 +203,16 @@ const local: Record<string, LocalContent> = {
       { title: "Café culture", body: "Lokhandwala and Versova cafés are part of the social calendar. Simple swaps keep coffee catch-ups enjoyable." },
       { title: "Frequent travellers", body: "Living near the airport often means flying a lot. We build a travel kit and airport-food strategy you can repeat every trip." },
     ],
+    neighbourhoods: [
+      { label: "Andheri West", places: ["Lokhandwala", "Versova", "Four Bungalows", "Seven Bungalows", "Oshiwara", "D N Nagar"] },
+      { label: "Andheri East", places: ["Marol", "Chakala", "MIDC", "SEEPZ", "Saki Naka", "J B Nagar"] },
+    ],
+    faqs: [
+      { question: "I travel a lot for work. Can I still follow a plan?", answer: "Yes. Sessions can be online wherever you are, and we build a repeatable plan for travel days — airport food, hotel breakfasts and what to pack — alongside your home routine." },
+      { question: "Do you see clients from both Andheri West and Andheri East?", answer: "Yes. Online sessions work from anywhere in Andheri, and for in-person sessions we agree a mutually convenient place when you book." },
+    ],
+    nearby: ["andheri-west", "goregaon", "bandra", "malad", "powai", "kandivali"],
+    updated: "2026-12-12",
   },
   dahisar: {
     intro: "At Mumbai's northern edge, Dahisar mixes family homes with long commutes into the city. Your plan needs to work from your own kitchen.",
@@ -214,6 +269,9 @@ const local: Record<string, LocalContent> = {
       { title: "Cafés and eating out", body: "Brunches, coffee catch-ups and late dinners are part of the week here. A few go-to choices keep them enjoyable without derailing your goals." },
       { title: "Shoot and shift schedules", body: "Film, TV and media work rarely runs nine to five. We build a meal rhythm around call times, not the clock." },
     ],
+    neighbourhoods: [{ label: "Andheri West", places: ["Lokhandwala", "Versova", "Four Bungalows", "Seven Bungalows", "Oshiwara", "D N Nagar"] }],
+    nearby: ["andheri", "goregaon", "bandra", "malad"],
+    updated: "2026-12-12",
   },
   kharghar: {
     intro: "Kharghar's planned sectors, Central Park and the hills around Pandavkada make it easy to stay active. It's also home to a major cancer treatment and research centre, so many families here are looking for nutrition support during treatment.",
@@ -232,6 +290,17 @@ const local: Record<string, LocalContent> = {
       { title: "IT-park routines", body: "Office shifts at business parks mean predictable days. We use that predictability to build a steady meal rhythm." },
       { title: "Walking tracks and hills", body: "From Palm Beach Road to Kharghar's hills, there's space to move. We fuel the activity you enjoy." },
     ],
+    // Search Console shows Navi Mumbai demand is almost all condition + city
+    // (PCOD, diabetic diet, weight loss, cancer), so the title and FAQs lead with it.
+    title: "Navi Mumbai Dietitian for PCOD & Diabetes",
+    neighbourhoods: [{ label: "Across Navi Mumbai", places: ["Vashi", "Sanpada", "Nerul", "Seawoods", "Belapur", "Kharghar", "Airoli", "Ghansoli", "Koparkhairane"] }],
+    faqs: [
+      { question: "Can I get a PCOD / PCOS diet plan from Navi Mumbai?", answer: "Yes. PCOS nutrition support is available online from anywhere in Navi Mumbai, with follow-ups on video. The plan is built around your symptoms, your goals and the food you already cook, alongside your gynaecologist's care — see the PCOS nutrition page for how it works." },
+      { question: "Do you help with a diabetic diet in Navi Mumbai?", answer: "Yes. Diabetes nutrition works alongside your doctor's treatment: meals planned around your blood sugar readings, medicines and routine, using everyday Indian food. Sessions are online, or in person at a mutually convenient place." },
+      { question: "Is nutrition support available during cancer treatment?", answer: "Yes, always alongside your oncology team. Nutrition can help with appetite, weight and treatment side effects. Online sessions save tiring journeys during treatment; see cancer nutrition support for details." },
+    ],
+    nearby: ["kharghar", "thane", "powai", "mumbai"],
+    updated: "2026-12-12",
   },
 
   /* ------------------------------------------------ Indian cities (online) */
@@ -367,10 +436,15 @@ export function isOnlineOnly(location: LocationInfo): boolean {
 }
 
 export function getNearbyLocations(location: LocationInfo, count = 8): LocationInfo[] {
-  const featured = (l: LocationInfo) => (l.indexable ? 0 : 1)
+  // Hand-picked closest areas first (local.nearby), then indexable areas, then the rest.
+  const closest = location.local?.nearby ?? []
+  const rank = (l: LocationInfo) => {
+    const i = closest.indexOf(l.slug)
+    return i >= 0 ? i : closest.length + (l.indexable ? 0 : 1)
+  }
   return locations
     .filter((l) => l.slug !== location.slug && (isOnlineOnly(location) ? isOnlineOnly(l) : !isOnlineOnly(l)))
-    .sort((a, b) => featured(a) - featured(b))
+    .sort((a, b) => rank(a) - rank(b))
     .slice(0, count)
 }
 

@@ -19,7 +19,20 @@ export function waUrl(intent: WhatsAppIntent = "default"): string {
 }
 
 export function waUrlForService(serviceName: string): string {
-  return waUrlWithText(`Hi Irika! I'm interested in nutrition support for ${serviceName.toLowerCase()}. Could you share how you can help and the fees?`)
+  return waUrlWithText(waTextForService(serviceName))
+}
+
+/** Pre-filled text for someone arriving from an area page — names the area so replies can be local. */
+export function waTextForLocation(areaName: string, online: boolean): string {
+  return `Hi Irika! I'm based in ${areaName} and I'd like to know more about ${online ? "an online" : "a"} nutrition consultation.`
+}
+
+export function waUrlForLocation(areaName: string, online: boolean): string {
+  return waUrlWithText(waTextForLocation(areaName, online))
+}
+
+export function waTextForService(serviceName: string): string {
+  return `Hi Irika! I'm interested in nutrition support for ${serviceName.toLowerCase()}. Could you share how you can help and the fees?`
 }
 
 export function waUrlWithText(text: string): string {
