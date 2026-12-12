@@ -818,7 +818,7 @@ export const services: Service[] = [
     shortName: "Corporate",
     category: "formats",
     art: "people",
-    metaTitle: "Corporate Nutrition Workshops & Wellness Talks",
+    metaTitle: "Corporate Nutrition Workshops, Mumbai & Online",
     metaDescription:
       "Practical, conversation-led nutrition workshops for teams — desk lunches, energy slumps, travel and festive season. Online or on-site in Mumbai.",
     h1: "Nutrition sessions your team will actually enjoy",
