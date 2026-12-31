@@ -13,7 +13,7 @@ export default function Stories({ headingId = "stories-title" }: { headingId?: s
         </h2>
       </div>
       <StoriesCarousel items={testimonials} />
-      <p className="mt-5 text-sm text-ink-soft">Shared by clients. Everyone&apos;s experience is different, and results vary from person to person.</p>
+      <p className="mt-5 text-sm text-ink-soft">Shared by clients. Everyone&apos;s experience is different, and results vary from person to person. Any change to medication is your own doctor&apos;s decision.</p>
     </section>
   )
 }

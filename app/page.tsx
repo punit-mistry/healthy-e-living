@@ -23,10 +23,10 @@ import { waUrl } from "@/lib/whatsapp"
 import portrait from "@/public/images/irika-goyal-dietitian-smiling.jpg"
 
 const description =
-  "Personalised, Indian food-first nutrition with clinical dietitian Irika Goyal for weight, PCOS, diabetes, gut health and more. Online, or in person at a mutually convenient place."
+  "Clinical dietitian Irika Goyal builds plans around Indian home food for weight, PCOS, diabetes, gut health and more. In Mumbai or online. Book on WhatsApp."
 
 export const metadata: Metadata = pageMetadata({
-  title: "Health E Living: Dietitian Irika Goyal, Mumbai & Online",
+  title: "Dietitian in Mumbai & Online | Irika Goyal",
   absoluteTitle: true,
   description,
   path: "/",
@@ -261,9 +261,14 @@ export default function HomePage() {
               Questions people ask first.
             </h2>
             <p className="mt-5 max-w-sm text-ink-soft">Can&apos;t see yours? Ask on WhatsApp — there&apos;s no such thing as a silly question here.</p>
-            <Link href="/faq" className="link-squiggle mt-6 inline-block">
-              All frequently asked questions
-            </Link>
+            <div className="mt-6 flex flex-col items-start gap-4">
+              <Link href="/pricing" data-track="pricing_click" data-track-location="home_faq" className="link-squiggle">
+                See programme fees
+              </Link>
+              <Link href="/faq" className="link-squiggle">
+                All frequently asked questions
+              </Link>
+            </div>
           </div>
           <FaqList faqs={homeFaqs} />
         </div>

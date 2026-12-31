@@ -9,9 +9,9 @@ import { pageMetadata, webPageJson } from "@/lib/seo"
 import { serviceArea } from "@/lib/site"
 import { waUrl } from "@/lib/whatsapp"
 
-const title = "Dietitian in Mumbai & Online Across India"
+const title = "Areas We Serve in Mumbai & Online"
 const description =
-  "Nutrition consultations with Irika Goyal: in person at a mutually convenient place, and online everywhere else — Thane, Navi Mumbai, Delhi, Bengaluru, Pune and across India."
+  "Every area dietitian Irika Goyal serves: in person in Mumbai, and online for Thane, Navi Mumbai, Kolkata, Lucknow, Pune, Chandigarh and across India."
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/locations" })
 

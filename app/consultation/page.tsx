@@ -10,12 +10,12 @@ import JsonLd from "@/components/ui-kit/JsonLd"
 import WhatsAppIcon from "@/components/ui-kit/WhatsAppIcon"
 import { faqGroups } from "@/data/faqs"
 import { pageMetadata, webPageJson } from "@/lib/seo"
-import { consultationFormat, contact, serviceArea } from "@/lib/site"
+import { consultationFormat, contact, serviceArea, startingFee } from "@/lib/site"
 import { waUrl } from "@/lib/whatsapp"
 
 const title = "How Nutrition Consultations Work"
 const description =
-  "What to expect from a nutrition consultation with Irika Goyal — booking on WhatsApp, online or in-person sessions at a mutually convenient place, what to bring, session length and follow-ups."
+  "How a consultation with dietitian Irika Goyal works: booking on WhatsApp, online or in person, what to keep ready, session length, follow-ups and fees."
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/consultation" })
 
@@ -136,7 +136,7 @@ export default function ConsultationPage() {
               </div>
               <div className="flex flex-wrap justify-between gap-2 py-4">
                 <dt className="font-semibold">Fees</dt>
-                <dd className="max-w-sm text-ink-soft sm:text-right">From ₹3,500 — see pricing below</dd>
+                <dd className="max-w-sm text-ink-soft sm:text-right">From {startingFee} — see pricing below</dd>
               </div>
             </dl>
           </div>

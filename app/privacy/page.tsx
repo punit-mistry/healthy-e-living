@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({ title: "Privacy Policy", descri
 
 export default function PrivacyPage() {
   return (
-    <LegalPage path="/privacy" title="Privacy policy" description={description} updated="2026-10-24">
+    <LegalPage path="/privacy" title="Privacy policy" description={description} updated="2026-12-31">
       <h2 id="who">Who we are</h2>
       <p>
         This website belongs to {site.name}, the nutrition practice of clinical dietitian Irika Goyal. You can reach us at{" "}
@@ -27,8 +27,8 @@ export default function PrivacyPage() {
           WhatsApp with your message pre-filled, and nothing is sent until you press send in WhatsApp.
         </li>
         <li>
-          <strong>Privacy-friendly analytics.</strong> We use Vercel Web Analytics to count page views and a few button clicks (for example,
-          how many people tap &ldquo;WhatsApp&rdquo;). It doesn&apos;t use cookies, and we never send names, phone numbers, messages or health
+          <strong>Privacy-friendly analytics.</strong> We use Vercel Web Analytics to count page views, a few button clicks and form
+          submissions (for example, how many people tap &ldquo;WhatsApp&rdquo;), and whether a fees section was seen. It doesn&apos;t use cookies, and we never send names, phone numbers, messages or health
           information to it.
         </li>
         <li>

@@ -49,7 +49,7 @@ export default function NotFound() {
           <Link href="/" className="btn btn-primary">
             Back to the homepage
           </Link>
-          <a href={waUrl("default")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+          <a href={waUrl("default")} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-location="not_found" className="btn btn-ghost">
             Ask on WhatsApp
           </a>
         </div>

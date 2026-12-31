@@ -10,7 +10,7 @@ import { pageMetadata, webPageJson } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/site"
 import { waUrl } from "@/lib/whatsapp"
 
-const title = "Dietitian Services: Weight, PCOS & Diabetes"
+const title = "Nutrition Services: PCOS, Diabetes, Weight"
 const description =
   "Every nutrition service Irika Goyal offers — weight, heart, kidney and gut health, pregnancy, children, healthy ageing and sports. Online or in Mumbai."
 

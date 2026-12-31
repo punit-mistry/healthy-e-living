@@ -58,7 +58,7 @@ export default function ContactForm({ location = "contact_page" }: { location?: 
   const field = "mt-2 block w-full rounded-2xl border-2 border-ink/15 bg-paper px-4 py-3 text-base text-ink placeholder:text-ink-soft/70 focus:border-green focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-coral-deep"
 
   return (
-    <form action="https://api.whatsapp.com/send" method="get" target="_blank" onSubmit={onSubmit} className="space-y-5">
+    <form action="https://api.whatsapp.com/send" method="get" target="_blank" onSubmit={onSubmit} data-track-submit="contact_form_submit" data-track-location={location} className="space-y-5">
       <input type="hidden" name="phone" value={contact.whatsappNumber} />
 
       <div>
@@ -129,7 +129,7 @@ export default function ContactForm({ location = "contact_page" }: { location?: 
         doesn&apos;t store anything on this website; it opens WhatsApp with your message ready, and nothing is sent until you press send.
       </p>
 
-      <button type="submit" data-track="contact_form_submit" data-track-location={location} className="btn btn-primary w-full sm:w-auto">
+      <button type="submit" className="btn btn-primary w-full sm:w-auto">
         <WhatsAppIcon className="h-5 w-5" />
         Continue in WhatsApp
       </button>

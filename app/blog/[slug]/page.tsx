@@ -13,7 +13,7 @@ import { articles, getArticle, isReviewed, readingMinutes } from "@/data/article
 import { getServiceBySlug } from "@/data/services"
 import { formatDate } from "@/lib/format"
 import { faqEntities, ids, pageMetadata, webPageJson } from "@/lib/seo"
-import { absoluteUrl, person } from "@/lib/site"
+import { absoluteUrl, person, site } from "@/lib/site"
 import { waUrl } from "@/lib/whatsapp"
 
 interface Props {
@@ -112,6 +112,13 @@ export default async function ArticlePage({ params }: Props) {
                 <h1 className="mt-5 text-display-l">{article.title}</h1>
                 <p className="mt-6 max-w-2xl text-lede text-ink-soft">{article.description}</p>
                 <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-ink-soft">
+                  {/* Matches the author in the BlogPosting markup below. */}
+                  <span>
+                    By{" "}
+                    <Link href="/about" className="underline underline-offset-4">
+                      {site.shortName}
+                    </Link>
+                  </span>
                   <span>
                     Published <time dateTime={article.published}>{formatDate(article.published)}</time>
                   </span>

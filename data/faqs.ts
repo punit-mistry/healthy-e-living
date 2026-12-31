@@ -1,4 +1,5 @@
-import { consultationFormat, serviceArea } from "@/lib/site"
+import { formatInr } from "@/lib/format"
+import { consultationFormat, pricingPlans, serviceArea } from "@/lib/site"
 import type { Faq } from "./services"
 
 export interface FaqGroup {
@@ -15,7 +16,7 @@ export const faqGroups: FaqGroup[] = [
       { question: "How do I book a consultation?", answer: "Send a WhatsApp message with a line about what you'd like help with. You'll get available times and the current fees before anything is confirmed." },
       { question: "Do you offer online consultations?", answer: `Yes. ${serviceArea.online} ${serviceArea.inPersonNote}` },
       { question: "How long is a consultation, and how often will we meet?", answer: `The first consultation usually takes ${consultationFormat.initial}, and follow-ups ${consultationFormat.followUp}. ${consultationFormat.cadence} We'll agree on what suits you.` },
-      { question: "How much does it cost?", answer: "Fees depend on the type of consultation and programme. Ask on WhatsApp and you'll get the current fees before you book — there are no surprises." },
+      { question: "How much does it cost?", answer: `Programmes are ${pricingPlans.map((p) => `${formatInr(p.price)} for ${p.name}`).join(", ")}, each with your personalised plan and follow-ups. Fees are confirmed on WhatsApp before you book — there are no surprises.` },
     ],
   },
   {
@@ -43,6 +44,7 @@ export const homeFaqs: Faq[] = [
   faqGroups[0].faqs[0],
   faqGroups[0].faqs[1],
   faqGroups[0].faqs[2],
+  faqGroups[0].faqs[3],
   faqGroups[1].faqs[1],
   faqGroups[2].faqs[0],
 ]

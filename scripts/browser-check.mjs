@@ -10,7 +10,8 @@
  * and CSP violations, the brand loader, route transitions + focus handling,
  * browser history, keyboard access, FAQ accordions, the mobile menu, the
  * WhatsApp contact form, and prefers-reduced-motion. Optionally saves
- * screenshots with SCREENSHOTS=dir.
+ * screenshots with SCREENSHOTS=dir. PART / VIEWPORT / CDP_PORT split the suite
+ * into independent parts that can run in parallel.
  */
 import { spawn } from "node:child_process"
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
@@ -28,13 +29,17 @@ const CHROME =
 const SHOTS = process.env.SCREENSHOTS
 // Optional comma-separated subset of paths to screenshot, e.g. SHOT_PAGES=/,/about
 const SHOT_PAGES = process.env.SHOT_PAGES?.split(",")
-const PORT = 9333
+const PORT = Number(process.env.CDP_PORT ?? 9333)
+// Optional: run one independent part of the suite, so parts can run side by
+// side (each with its own CDP_PORT): PART=interactions, or PART=layout with
+// VIEWPORT=phone|phone-l|tablet|desktop. Without PART, everything runs.
+const PART = process.env.PART
 
 const PAGES = [
   "/", "/about", "/services", "/services/pcos-diet", "/services/online-consultation", "/consultation", "/pricing",
   "/blog", "/blog/10-best-protein-sources-for-vegetarians-in-india", "/blog/category/pcos", "/resources",
   "/resources/first-consultation-checklist", "/resources/indian-balanced-plate", "/diwali-detox", "/faq", "/contact",
-  "/locations", "/locations/mumbai", "/locations/borivali", "/locations/borivali-west", "/locations/delhi", "/privacy", "/terms", "/medical-disclaimer", "/no-such-page",
+  "/locations", "/locations/mumbai", "/locations/borivali", "/locations/borivali-west", "/locations/delhi", "/locations/kolkata", "/locations/chandigarh", "/privacy", "/terms", "/medical-disclaimer", "/no-such-page",
 ]
 const VIEWPORTS = [
   { name: "phone", width: 360, height: 780, mobile: true, scale: 2 },
@@ -127,6 +132,8 @@ async function newPage() {
 }
 
 const page = await newPage()
+
+if (PART !== "layout") {
 
 // ------------------------------------------------------------ 1. Loader
 await page.viewport(VIEWPORTS[3])
@@ -229,7 +236,51 @@ record(Boolean(wa?.startsWith("https://wa.me/918879043297?text=")) && decoded.in
 const waLinks = await page.evaluate(`[...document.querySelectorAll('a[href*="wa.me"]')].every(a => a.href.startsWith('https://wa.me/918879043297') && a.rel.includes('noopener'))`)
 record(waLinks, "All WhatsApp links use the right number and rel=noopener")
 
-// ------------------------------------------------------ 6. Reduced motion
+// ------------------------------------------------------- 6. Chat helper
+// Regression: the floating toggle used to sit on top of the chat's Send button.
+for (const v of [VIEWPORTS[0], VIEWPORTS[3]]) {
+  await page.viewport(v)
+  await page.goto("/contact")
+  await page.evaluate(`document.querySelector('button[aria-label="Open chat"]').click()`)
+  await wait(1200)
+  const chat = await page.evaluate(`(() => {
+    const send = document.querySelector('[role=dialog] button[aria-label="Send"]'); if (!send) return "panel did not open"
+    const r = send.getBoundingClientRect()
+    const covered = [[.5, .5], [.15, .5], [.85, .5], [.5, .15], [.5, .85]].filter(([x, y]) => !send.contains(document.elementFromPoint(r.left + r.width * x, r.top + r.height * y)))
+    return covered.length ? covered.length + "/5 points covered" : "ok"
+  })()`)
+  record(chat === "ok", `Chat opens and nothing covers its Send button (${v.name})`, chat)
+}
+await page.viewport(VIEWPORTS[0])
+
+// -------------------------------------------------- 7. Analytics events
+// Vercel's track() queues through window.va; capture the calls instead.
+await page.goto("/contact")
+const formEvents = await page.evaluate(`(async () => {
+  const events = []; window.va = (type, p) => type === "event" && events.push(p); window.open = () => ({ opener: 1 })
+  const f = document.querySelector("main form"); const button = f.querySelector("button[type=submit]")
+  const tick = () => new Promise((r) => setTimeout(r, 150))
+  button.click(); await tick(); const invalid = events.length
+  const name = f.querySelector("input[name=name]")
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(name, "Asha"); name.dispatchEvent(new Event("input", { bubbles: true })); await tick()
+  button.click(); await tick()
+  return { invalid, events, leaked: JSON.stringify(events).includes("Asha") }
+})()`)
+record(
+  formEvents.invalid === 0 && formEvents.events.length === 1 && formEvents.events[0].name === "contact_form_submit" && !formEvents.leaked,
+  "contact_form_submit fires once, only for a valid form, without form contents",
+  JSON.stringify(formEvents),
+)
+await page.goto("/locations/borivali")
+const viewEvents = await page.evaluate(`(async () => {
+  const events = []; window.va = (type, p) => type === "event" && events.push(p.name)
+  const fees = document.querySelector("[data-track-view]"); const tick = (ms) => new Promise((r) => setTimeout(r, ms))
+  for (let i = 0; i < 2; i++) { fees.scrollIntoView({ block: "center", behavior: "instant" }); await tick(300); window.scrollTo({ top: 0, behavior: "instant" }); await tick(300) }
+  return events
+})()`)
+record(viewEvents.join() === "pricing_view", "pricing_view fires once per page when the fees are seen", viewEvents.join())
+
+// ------------------------------------------------------ 8. Reduced motion
 await page.s("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] })
 const rm = await newPage()
 await rm.s("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] })
@@ -244,10 +295,14 @@ await page.s("Emulation.setEmulatedMedia", { features: [] })
 await send("Target.closeTarget", { targetId: rm.targetId })
 await send("Target.activateTarget", { targetId: page.targetId })
 
-// ------------------------------------------- 7. Layout overflow + errors
+}
+
+// ------------------------------------------- 9. Layout overflow + errors
+if (PART !== "interactions") {
 if (SHOTS) mkdirSync(SHOTS, { recursive: true })
 const overflowIssues = []
-for (const v of VIEWPORTS) {
+const layoutViewports = VIEWPORTS.filter((v) => !process.env.VIEWPORT || v.name === process.env.VIEWPORT)
+for (const v of layoutViewports) {
   await page.viewport(v)
   for (const path of PAGES) {
     page.errors.length = 0
@@ -283,8 +338,9 @@ for (const v of VIEWPORTS) {
     }
   }
 }
-record(overflowIssues.length === 0, `No horizontal overflow on ${PAGES.length} pages × ${VIEWPORTS.length} viewports`, overflowIssues.join(" | ").slice(0, 600))
+record(overflowIssues.length === 0, `No horizontal overflow on ${PAGES.length} pages × ${layoutViewports.length} viewport(s)`, overflowIssues.join(" | ").slice(0, 600))
 if (!results.some((r) => r.name.startsWith("No console errors") && !r.ok)) record(true, "No console errors or CSP violations on any page/viewport")
+}
 
 // ------------------------------------------------------------------ done
 ws.close()

@@ -6,7 +6,7 @@ import { waUrlWithText } from "@/lib/whatsapp"
 /** Programme fees, so everyone sees the same numbers before they message. */
 export default function Pricing({ headingId = "pricing-title", location = "pricing" }: { headingId?: string; location?: string }) {
   return (
-    <section id="pricing" aria-labelledby={headingId} className="scroll-mt-24 bg-butter-soft py-16 sm:py-24">
+    <section id="pricing" aria-labelledby={headingId} data-track-view="pricing_view" data-track-location={location} className="scroll-mt-24 bg-butter-soft py-16 sm:py-24">
       <div className="wrap">
         <p className="eyebrow">Pricing</p>
         <h2 id={headingId} className="mt-4 max-w-2xl text-display-m">

@@ -71,7 +71,7 @@ export default function BlogIndexPage() {
           <Sparkle className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 opacity-70 sm:h-36 sm:w-36" color="var(--color-marigold)" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
             <div>
-              <p className="eyebrow">Free 5-day plan · this season</p>
+              <p className="eyebrow">Free 5-day plan · festive reset</p>
               <h2 className="mt-3 text-display-m">
                 <Link href="/diwali-detox" className="after:absolute after:inset-0 group-hover:text-green">
                   Diwali detox: a 5-day festive reset

@@ -55,7 +55,7 @@ These redirects are configured in **Vercel → Project → Domains**, not in cod
 - **Removed**: the fabricated `aggregateRating`/`Review` markup, a `SearchAction` for a search that doesn't exist, `MedicalBusiness` with no address, and per-suburb `LocalBusiness` entities claiming an address in each suburb.
 - **Not added on purpose**: `LocalBusiness` (no verified address), ratings, prices, opening-hours markup.
 
-FAQ markup is valid, but Google currently shows FAQ rich results only for a small set of authoritative sites. Don't expect a visual change in search results from it.
+FAQ markup is valid, but Google stopped showing FAQ rich results in May 2026. The visible FAQs are what helps readers; the markup brings no visual change in search.
 
 ### Social sharing
 - `app/opengraph-image.tsx` generates the default 1200×630 card: cream background, a Bricolage headline, coral underline, the Happy Plate and Irika's portrait in the arch frame. It's re-encoded as a JPEG (~83 KB) because WhatsApp often drops previews above ~300 KB.

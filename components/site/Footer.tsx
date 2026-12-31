@@ -104,12 +104,12 @@ export default function Footer() {
             </Column>
             <Column title="Say hello">
               <li>
-                <a href={`mailto:${contact.email}`} className="break-all text-cream/85 hover:text-cream hover:underline">
+                <a href={`mailto:${contact.email}`} data-track="email_click" data-track-location="footer" className="break-all text-cream/85 hover:text-cream hover:underline">
                   {contact.email}
                 </a>
               </li>
               <li>
-                <a href={`tel:${contact.phoneE164}`} className="text-cream/85 hover:text-cream hover:underline">
+                <a href={`tel:${contact.phoneE164}`} data-track="phone_click" data-track-location="footer" className="text-cream/85 hover:text-cream hover:underline">
                   {contact.phoneDisplay}
                 </a>
               </li>

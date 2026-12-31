@@ -29,7 +29,10 @@ export default function HeroPortrait({ context, className = "" }: HeroPortraitPr
           src={square}
           alt={alt}
           placeholder="blur"
-          sizes="(min-width: 1024px) 320px, 288px"
+          // On phones this is the largest element in the first screen (LCP).
+          preload
+          fetchPriority="high"
+          sizes="320px"
           className="h-auto w-full"
         />
       </div>
