@@ -63,7 +63,7 @@ function Card({
             onToggle(!open)
           }}
           aria-expanded={open}
-          className="mt-2 self-start text-sm font-bold underline underline-offset-4 transition-opacity hover:opacity-70"
+          className="self-start py-2 text-sm font-bold underline underline-offset-4 transition-opacity hover:opacity-70"
         >
           {open ? "Show less" : "Read more"}
         </button>
@@ -169,7 +169,7 @@ export default function StoriesCarousel({ items }: { items: Testimonial[] }) {
             &rarr;
           </button>
         </div>
-        <div className="flex items-center gap-2" role="tablist" aria-label="Choose story">
+        <div className="flex items-center" role="tablist" aria-label="Choose story">
           {items.map((t, i) => (
             <button
               key={t.name}
@@ -178,16 +178,21 @@ export default function StoriesCarousel({ items }: { items: Testimonial[] }) {
               aria-selected={i === index}
               aria-label={`Story ${i + 1}: ${t.name}`}
               onClick={() => goTo(i)}
-              className={`relative h-2.5 overflow-hidden rounded-full bg-ink/15 transition-all duration-500 ${
-                i === index ? "w-10" : "w-2.5 hover:bg-ink/30"
-              }`}
+              // 24px tap target around a 10px dot.
+              className="group grid min-h-6 min-w-6 place-items-center"
             >
-              {i === index && (
-                <span
-                  key={`${index}-${cycle}`}
-                  className="absolute inset-0 origin-left rounded-full bg-green motion-safe:animate-[story-fill_6s_linear_forwards]"
-                />
-              )}
+              <span
+                className={`relative block h-2.5 overflow-hidden rounded-full bg-ink/15 transition-all duration-500 ${
+                  i === index ? "w-10" : "w-2.5 group-hover:bg-ink/30"
+                }`}
+              >
+                {i === index && (
+                  <span
+                    key={`${index}-${cycle}`}
+                    className="absolute inset-0 origin-left rounded-full bg-green motion-safe:animate-[story-fill_6s_linear_forwards]"
+                  />
+                )}
+              </span>
             </button>
           ))}
         </div>

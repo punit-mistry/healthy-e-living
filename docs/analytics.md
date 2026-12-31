@@ -8,16 +8,19 @@
 
 ## Events sent (privacy-safe)
 
-Clicks on elements carrying `data-track` are sent by `components/site/TrackClicks.tsx`. **Only the event name, a location label and the page path are sent — never form contents, names, phone numbers or health information.**
+`components/site/TrackClicks.tsx` sends an event for clicks on `data-track` elements, submissions of `data-track-submit` forms, and the first time a `data-track-view` section is seen on a page. **Only the event name, a location label and the page path are sent — never form contents, names, phone numbers or health information.**
 
 | Event | Fired when | `location` values (examples) |
 |-------|-----------|------------------------------|
-| `whatsapp_click` | Any WhatsApp button or link | `header`, `home_hero`, `floating_button` (other pages), `floating_service_<slug>` / `floating_location_<slug>` (floating button on a service or area page), `footer`, `service_pcos-diet`, `location_borivali`, `cta_home`, `contact_methods` |
-| `contact_form_submit` | Contact form "Continue in WhatsApp" | `contact_page` |
-| `phone_click` | Phone number tapped | `contact_methods`, `location_borivali`, `service_pcos-diet` (call link under each area/service hero) |
-| `email_click` | Email tapped | `contact_methods` |
+| `whatsapp_click` | Any WhatsApp button or link | `header`, `home_hero`, `floating_button` (other pages), `floating_service_<slug>` / `floating_location_<slug>` (floating button on a service or area page), `footer`, `service_pcos-diet`, `location_borivali`, `cta_home`, `contact_methods`, `chat`, `not_found` |
+| `contact_form_submit` | Contact or enquiry form submitted with valid fields (once per submission; never on an invalid form) | `contact_page` |
+| `pricing_view` | A fees section is at least half visible (once per page view) | `service_pcos-diet`, `location_kolkata` |
+| `pricing_click` | Link to the pricing page | `home_faq`, `service_pcos-diet`, `location_kolkata` |
+| `consultation_click` | "How it works" in a service or area hero | `service_pcos-diet`, `location_borivali` |
+| `phone_click` | Phone number tapped | `contact_methods`, `location_borivali`, `service_pcos-diet` (call link under each area/service hero), `footer`, `chat` |
+| `email_click` | Email tapped | `contact_methods`, `footer`, `chat`, `cta_home` |
 | `instagram_click` | Instagram section | `instagram_section`, `instagram_photo` |
-| `whatsapp_click` (Diwali) | "Book Your Consultation" in the Diwali offer popup | `diwali_modal` |
+| `whatsapp_click` (Diwali; popup off since Dec 2026) | "Book Your Consultation" in the Diwali offer popup | `diwali_modal` |
 | `diwali_offer_open` | "Diwali offer" pill tapped to reopen the popup | `offer_pill` |
 | `diwali_dialogue` | 🎬 clapperboard tapped for the next filmy line | `diwali_modal` |
 

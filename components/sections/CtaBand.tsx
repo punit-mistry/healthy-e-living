@@ -54,7 +54,7 @@ export default function CtaBand({
           </div>
           <p className="mt-6 text-sm font-medium text-ink">
             Prefer email?{" "}
-            <a href={`mailto:${contact.email}`} className="underline decoration-2 underline-offset-4">
+            <a href={`mailto:${contact.email}`} data-track="email_click" data-track-location={`cta_${location}`} className="underline decoration-2 underline-offset-4">
               {contact.email}
             </a>
           </p>

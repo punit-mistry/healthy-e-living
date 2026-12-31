@@ -9,6 +9,7 @@
 | [client-verification.md](client-verification.md) | **Start here.** Facts Irika must confirm before anything gated can be published |
 | [google-search-console.md](google-search-console.md) | Step-by-step Search Console, Bing and Google Business Profile actions |
 | [seo-aeo.md](seo-aeo.md) | Technical SEO, structured data, social cards, AEO, content recommendations |
+| [seo/](seo/SEO-IMPLEMENTATION.md) | **Latest SEO round (31 Dec 2026):** [audit](seo/SEO-AUDIT.md), [what changed](seo/SEO-IMPLEMENTATION.md), [keyword map](seo/KEYWORD-MAPPING.md), [titles before/after](seo/METADATA-BEFORE-AFTER.md), [90-day content](seo/CONTENT-STRATEGY-90-DAYS.md), [after deployment](seo/POST-DEPLOYMENT-CHECKLIST.md), [monitoring](seo/SEO-MONITORING.md) |
 | [search-performance-action-plan.md](search-performance-action-plan.md) | What the Search Console data actually says (Nov 2026) and the prioritised fix list |
 | [security.md](security.md) | Headers, CSP, dependencies, account-security checklist |
 | [backup-recovery.md](backup-recovery.md) | Backups, rollback, monitoring and incident runbooks |
@@ -24,6 +25,8 @@ npm run lint && npm run typecheck
 npm run build && npm run start -- -p 3100     # in one terminal
 npm run audit:site                            # SEO, links, legacy URLs, headers
 npm run check:browser                         # real-Chrome QA (needs Google Chrome)
+# Faster: run parts side by side, each with its own port, e.g.
+#   PART=interactions CDP_PORT=9340 …   and   PART=layout VIEWPORT=phone CDP_PORT=9341 …
 npm run audit:site -- https://www.healthelivingwithirika.com   # against production
 ```
 

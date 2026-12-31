@@ -33,6 +33,7 @@ export interface Service {
   shortName: string
   category: CategoryId
   art: ArtKey
+  /** Gets the site-name suffix, unless it already ends in "| Irika Goyal". */
   metaTitle: string
   metaDescription: string
   h1: string
@@ -42,6 +43,8 @@ export interface Service {
   whoFor: string[]
   concerns: string[]
   approach: { title: string; body: string }[]
+  /** What the consultation itself includes, step by step. Describes the process only — no clinical advice. */
+  covers?: { title: string; body: string }[]
   faqs: Faq[]
   references: Reference[]
   related: string[]
@@ -58,9 +61,9 @@ export const services: Service[] = [
     shortName: "Weight loss",
     category: "metabolism",
     art: "scale",
-    metaTitle: "Weight Loss Dietitian in Mumbai & Online",
+    metaTitle: "Weight Loss Dietitian in Mumbai & Online | Irika Goyal",
     metaDescription:
-      "Personalised, Indian food-first weight loss support from clinical dietitian Irika Goyal. No crash diets or banned foods. Online across India or in person at a mutually convenient place.",
+      "Weight loss with Indian home food and no crash diets: clinical dietitian Irika Goyal, online across India or in person in Mumbai. Book on WhatsApp.",
     h1: "Weight loss that fits the way you actually eat",
     lede: "A personalised, Indian food-first plan to help you lose weight at a steady pace — without crash diets, banned foods or guilt.",
     summary: "Steady, realistic weight loss built around the food you already love.",
@@ -83,6 +86,11 @@ export const services: Service[] = [
       { title: "Aim for a pace you can keep", body: "For most adults a steady loss of around half to one kilogram a week is realistic. In people living with type 2 diabetes and excess weight, losing even 5–10% of body weight has been shown to improve blood sugar, blood pressure and cholesterol." },
       { title: "Plates that keep you full", body: "Enough protein and fibre at each meal — dal, curd, paneer, eggs, sprouts, vegetables — makes a smaller portion of rice or roti feel satisfying." },
       { title: "Adjust, don't restart", body: "Follow-ups are where the real work happens. We review what's working, what isn't, and tweak the plan instead of throwing it out." },
+    ],
+    covers: [
+      { title: "Your first session", body: "What you eat now and when, what you've tried before, your work hours and sleep, medicines, and any recent blood reports." },
+      { title: "Your plan", body: "Meals from your own kitchen with portions set for you, plus workable choices for office lunches, travel, weddings and eating out." },
+      { title: "Your follow-ups", body: "A look at what you managed, what got in the way and how your measurements are moving, then changes to the plan." },
     ],
     faqs: [
       { question: "How much weight can I expect to lose?", answer: "It depends on your starting point, health conditions, medicines and routine, so I won't promise a number. For most adults a steady 0.5–1 kg a week is realistic. We also track waist size, energy and blood reports — not just the scale." },
@@ -179,10 +187,10 @@ export const services: Service[] = [
     shortName: "PCOS",
     category: "metabolism",
     art: "flower",
-    metaTitle: "PCOS Dietitian in Mumbai & Online",
+    metaTitle: "Online PCOS Dietitian in India & Mumbai | Irika Goyal",
     metaDescription:
-      "Evidence-based PCOS nutrition support for steady energy, cycles and long-term health — alongside your gynaecologist's care. Online or in Mumbai with Irika Goyal.",
-    h1: "PCOS nutrition that works with your body, not against it",
+      "PCOS and PCOD nutrition with dietitian Irika Goyal: Indian meals, no fad diets, alongside your gynaecologist. Online across India or in Mumbai.",
+    h1: "A PCOS dietitian who works with your body, not against it",
     lede: "There's no single 'PCOS diet'. Together we build an eating pattern that supports steady energy, your cycle and long-term health — alongside the care you get from your gynaecologist or endocrinologist.",
     summary: "Steady energy and long-term health with PCOS — no fads.",
     whoFor: [
@@ -203,7 +211,14 @@ export const services: Service[] = [
       { title: "Steady plates", body: "Pairing carbohydrate with protein, fibre and some fat — think roti with dal and sabzi, or poha with peanuts and sprouts — helps avoid big blood sugar swings." },
       { title: "Long-term thinking", body: "PCOS can raise the risk of type 2 diabetes and heart disease over time, so we build habits that protect you for years, not weeks." },
     ],
+    covers: [
+      { title: "Your first session", body: "Your diagnosis and symptoms, your cycle, any reports your doctor has ordered, your medicines, and what a normal week of eating looks like." },
+      { title: "Your plan", body: "An Indian meal plan for your kitchen, vegetarian or not, with pairings and portions set for you and room for office days, eating out and festivals." },
+      { title: "Your follow-ups", body: "Shorter check-ins on energy, cravings and what was hard to keep up, then changes to the plan. Tests and medicines stay with your gynaecologist or endocrinologist." },
+    ],
     faqs: [
+      { question: "Can I consult a PCOS dietitian online from anywhere in India?", answer: "Yes. Consultations are over video, your plan is shared digitally and follow-ups are online too. If you're in Mumbai, you can also meet in person at a mutually convenient place." },
+      { question: "Do you work with PCOD as well as PCOS?", answer: "Yes. Many people in India use the two names for the same concern. Tell Irika what your doctor has diagnosed, share any reports you have, and the plan starts from there." },
       { question: "Is there a special diet for PCOS?", answer: "No. Current international guidelines don't favour one diet type over another. The best plan is a balanced one you can stick to, adjusted to your symptoms, preferences and goals." },
       { question: "Do I need to give up dairy or gluten?", answer: "Not unless you have a specific medical reason, such as coeliac disease or a diagnosed allergy. There isn't good evidence that cutting them out routinely helps PCOS." },
       { question: "Can nutrition help with fertility?", answer: "Good nutrition is part of preparing for pregnancy, and for some people modest weight change can help cycles become more regular. I work alongside your fertility doctor and can't guarantee any outcome." },
@@ -219,10 +234,10 @@ export const services: Service[] = [
     shortName: "Diabetes",
     category: "metabolism",
     art: "drop",
-    metaTitle: "Diabetes Dietitian in Mumbai & Online",
+    metaTitle: "Diabetes & Prediabetes Dietitian Online | Irika Goyal",
     metaDescription:
-      "Personalised nutrition for type 2 diabetes, prediabetes and type 1 diabetes — Indian meals that support steadier blood sugar, alongside your doctor's treatment.",
-    h1: "Diabetes nutrition that keeps Indian food on the table",
+      "Indian meal plans for prediabetes, type 2 and type 1 diabetes with dietitian Irika Goyal, alongside your doctor. Online across India or in Mumbai.",
+    h1: "A diabetes dietitian who keeps Indian food on the table",
     lede: "Managing blood sugar doesn't mean giving up the food you grew up with. We work out portions, pairings and routines that suit your readings, your medicines and your life.",
     summary: "Steadier blood sugar with the Indian meals you love.",
     whoFor: [
@@ -243,7 +258,14 @@ export const services: Service[] = [
       { title: "Use your own data", body: "If you check your glucose, we use those numbers to see how your meals actually affect you, rather than relying on generic food lists." },
       { title: "Work with your medicines", body: "Food, activity and medication all interact. I coordinate with — never replace — your doctor's advice, and I never change medication." },
     ],
+    covers: [
+      { title: "Your first session", body: "Your latest HbA1c and glucose readings, your medicines and their timings, your routine, and the meals you eat most often." },
+      { title: "Your plan", body: "Breakfast to dinner with the rice, roti, poha or idli you already eat, portioned for you, with a plan for fasting days, festivals and eating out." },
+      { title: "Your follow-ups", body: "We compare your readings with what you ate and adjust. If a reading needs medical attention, or your medicines may need a review, you'll be asked to see your doctor." },
+    ],
     faqs: [
+      { question: "Do you work with people who have prediabetes?", answer: "Yes. Bring your most recent HbA1c or fasting glucose report. The consultation covers your meals, routine and family history, and the plan works alongside whatever monitoring your doctor has advised." },
+      { question: "Can I consult a diabetes dietitian online?", answer: "Yes, from anywhere in India. Share your reports and any home readings before the call, and we go through them together on video." },
       { question: "Can diet reverse diabetes?", answer: "Some people with type 2 diabetes reach remission, often after significant weight loss, but it isn't possible for everyone and isn't a cure. Never stop or reduce medication without your doctor's guidance." },
       { question: "Do I have to stop eating rice?", answer: "Not necessarily. Smaller portions, pairing rice with dal and vegetables, and sometimes switching to other grains can all help. Your glucose readings will tell us what works for you." },
       { question: "Can I eat fruit?", answer: "Yes. Whole fruit in sensible portions fits well into most diabetes plans. Fruit juice raises blood sugar much faster, so whole fruit is the better choice." },
@@ -259,9 +281,9 @@ export const services: Service[] = [
     shortName: "Thyroid",
     category: "metabolism",
     art: "sun",
-    metaTitle: "Thyroid Diet Support: Hypothyroidism & More",
+    metaTitle: "Thyroid Dietitian Online: Hypothyroidism Diet | Irika Goyal",
     metaDescription:
-      "Practical nutrition support for hypothyroidism, Hashimoto's and other thyroid conditions — medicine timing, myths about goitrogens, energy and weight. With Irika Goyal.",
+      "Thyroid diet consultation with Irika Goyal: meals around your tablet timing, energy and weight, minus the food myths. Online across India or in Mumbai.",
     h1: "Eating well with a thyroid condition",
     lede: "Food can't replace thyroid medication, but it can make everyday life easier — energy, weight, digestion — and help your medicine work as intended.",
     summary: "Energy, weight and medicine-friendly routines with thyroid conditions.",
@@ -282,7 +304,13 @@ export const services: Service[] = [
       { title: "Bust the scary food lists", body: "Normal, cooked portions of vegetables like cabbage and cauliflower are fine for most people. There's rarely a reason to fear whole food groups." },
       { title: "Then, the usual good stuff", body: "Once your levels are treated, the same principles apply as for anyone: balanced plates, enough protein and fibre, and a routine you can keep." },
     ],
+    covers: [
+      { title: "Your first session", body: "Your diagnosis, latest thyroid report, tablet timing, other supplements, and the symptoms that bother you most day to day." },
+      { title: "Your plan", body: "A morning routine that keeps food, tea and supplements clear of your tablet, and everyday Indian meals for the rest of the day." },
+      { title: "Your follow-ups", body: "Check-ins on energy, digestion and weight. Your doctor decides on tests and dose; the plan is adjusted around them." },
+    ],
     faqs: [
+      { question: "Can I have a thyroid diet consultation online?", answer: "Yes. Sessions are over video from anywhere in India. Keep your latest thyroid report and a list of your tablets and supplements, with timings, ready for the call." },
       { question: "Should I avoid cabbage, cauliflower and broccoli?", answer: "For most people, no. Normal amounts of cooked vegetables don't harm thyroid function. They're nutritious and worth keeping on your plate." },
       { question: "Does a gluten-free diet help Hashimoto's?", answer: "Only if you also have coeliac disease, which is more common in people with autoimmune thyroid conditions. Ask your doctor about testing before cutting out gluten, because testing needs you to still be eating it." },
       { question: "Can I lose weight with hypothyroidism?", answer: "Yes. Once your thyroid levels are well treated, weight responds to the same things as for anyone else. We'll set realistic expectations together." },
@@ -301,10 +329,10 @@ export const services: Service[] = [
     shortName: "Heart health",
     category: "long-term",
     art: "heart",
-    metaTitle: "Diet for Blood Pressure & Cholesterol",
+    metaTitle: "Dietitian for High Blood Pressure & Cholesterol | Irika Goyal",
     metaDescription:
-      "Heart-healthy eating for high blood pressure, cholesterol and triglycerides — made for Indian kitchens. Nutrition support from clinical dietitian Irika Goyal.",
-    h1: "Heart-healthy eating, made for Indian kitchens",
+      "Diet support for high blood pressure, cholesterol and triglycerides with Irika Goyal: less salt, all the flavour. Online across India or in Mumbai.",
+    h1: "Eating for blood pressure and cholesterol, made for Indian kitchens",
     lede: "High blood pressure or cholesterol often comes with a long list of foods to avoid. We swap the list for a plan — one that keeps flavour, festivals and family meals in it.",
     summary: "Lower salt, smarter fats and flavour that stays.",
     whoFor: [
@@ -326,7 +354,13 @@ export const services: Service[] = [
       { title: "Salt you can taste less of", body: "The WHO recommends less than 5 g of salt a day — about a teaspoon, including what's already in food. We find where yours is coming from and cut it gradually so your taste adjusts." },
       { title: "Alongside your doctor", body: "Food changes can support your treatment, but decisions about medicines stay with your cardiologist or physician." },
     ],
+    covers: [
+      { title: "Your first session", body: "Your blood pressure readings, lipid profile, medicines and family history, and who does the cooking at home." },
+      { title: "Your plan", body: "The same family meals with changes to salt, oil and sides, and better choices for pickles, papad, snacks and restaurant food." },
+      { title: "Your follow-ups", body: "We go through new readings and reports and adjust. Decisions about medicines stay with your cardiologist or physician." },
+    ],
     faqs: [
+      { question: "Can I consult a dietitian online for high blood pressure?", answer: "Yes, from anywhere in India. Share your recent readings, reports and medicine list before the call. Nutrition support works alongside your doctor's treatment and never replaces it." },
       { question: "Which cooking oil is best for the heart?", answer: "There's no single best oil. Use moderate amounts, favour oils rich in unsaturated fats, consider rotating or blending them, avoid vanaspati, and don't reuse frying oil again and again." },
       { question: "Is ghee bad for my heart?", answer: "Ghee is high in saturated fat, so amount matters. A small quantity can fit within an overall heart-healthy pattern, depending on your lipid profile. We'll set a sensible amount for you." },
       { question: "How much salt is too much?", answer: "The WHO advises under 5 g a day for adults — roughly one level teaspoon in total, including salt already in packaged and restaurant food." },
@@ -420,7 +454,7 @@ export const services: Service[] = [
     shortName: "Gut health",
     category: "gut",
     art: "bowl",
-    metaTitle: "Gut Health & IBS Dietitian in Mumbai & Online",
+    metaTitle: "Gut Health & IBS Dietitian, Online & Mumbai | Irika Goyal",
     metaDescription:
       "Nutrition support for bloating, IBS, constipation and acidity — food and symptom patterns, guided low-FODMAP trials and calmer digestion with Irika Goyal.",
     h1: "Gut health, without the guesswork",
@@ -444,6 +478,11 @@ export const services: Service[] = [
       { title: "Patterns before restriction", body: "A couple of weeks of notes often reveals more than a long list of banned foods ever could." },
       { title: "Guided low-FODMAP, done properly", body: "For IBS, gastroenterology guidelines suggest a limited trial of a low-FODMAP diet. It's a short, three-phase process — reduce, reintroduce, personalise — not a forever diet." },
     ],
+    covers: [
+      { title: "Your first session", body: "Your symptoms and when they appear, what your doctor has already ruled out, your medicines, and a rough idea of a few days' meals." },
+      { title: "Your plan", body: "Small, clear changes to test one at a time, using home food, so you can tell what made the difference." },
+      { title: "Your follow-ups", body: "We read your food and symptom notes together, bring foods back wherever possible and keep the menu as wide as we can." },
+    ],
     faqs: [
       { question: "Is a low-FODMAP diet meant to be long term?", answer: "No. It's a short elimination phase followed by careful reintroduction, so you end up avoiding only what actually bothers you." },
       { question: "Should I take a probiotic?", answer: "Evidence is mixed and depends on the specific strain and symptom. Food comes first; if a probiotic trial makes sense for you, we'll plan it with a clear time limit." },
@@ -459,7 +498,7 @@ export const services: Service[] = [
     shortName: "Allergies & intolerances",
     category: "gut",
     art: "shield",
-    metaTitle: "Food Allergy & Intolerance Nutrition Support",
+    metaTitle: "Food Allergy & Intolerance Dietitian | Irika Goyal",
     metaDescription:
       "Eat safely and widely with a food allergy, lactose intolerance or coeliac disease — label reading, eating out and nutrient replacement with Irika Goyal.",
     h1: "Food allergies and intolerances: eat safely, eat widely",
@@ -581,9 +620,9 @@ export const services: Service[] = [
     shortName: "Healthy ageing",
     category: "life-stages",
     art: "cup",
-    metaTitle: "Senior Citizen Diet & Healthy Ageing Nutrition",
+    metaTitle: "Senior Citizen Diet & Healthy Ageing | Irika Goyal",
     metaDescription:
-      "Nutrition for strong, independent later years — protein for muscle, bone health, appetite, chewing and managing several conditions. Support for seniors and caregivers.",
+      "Nutrition for strong, independent later years: protein, bone health, appetite, chewing and several conditions at once. For seniors and caregivers.",
     h1: "Nutrition for strong, independent later years",
     lede: "Good food in later life is about strength, independence and enjoyment. We plan meals that protect muscle and bones and still feel like home.",
     summary: "Protect muscle, bones and independence — deliciously.",
@@ -702,9 +741,9 @@ export const services: Service[] = [
     shortName: "Muscle gain",
     category: "performance",
     art: "dumbbell",
-    metaTitle: "Muscle Gain Diet Plan, Including Vegetarian",
+    metaTitle: "Muscle Gain Diet Plan, Veg & Non-Veg | Irika Goyal",
     metaDescription:
-      "Build muscle with the right protein, calories and timing — including vegetarian and eggetarian plans with Indian foods. Support from clinical dietitian Irika Goyal.",
+      "Build muscle with the right protein, calories and timing from Indian food: vegetarian, eggetarian or non-vegetarian plans with Irika Goyal.",
     h1: "Build muscle with food that works as hard as you do",
     lede: "Lifting is half the work. We make sure your plate supplies the protein and energy to turn training into muscle — vegetarian, eggetarian or non-vegetarian.",
     summary: "Protein, energy and timing — vegetarian-friendly.",
@@ -784,7 +823,7 @@ export const services: Service[] = [
     art: "pin",
     metaTitle: "In-Person Dietitian Consultation in Mumbai",
     metaDescription:
-      "Prefer to meet face to face? In-person nutrition consultations with clinical dietitian Irika Goyal are available at a mutually convenient place — agreed when you book.",
+      "Prefer to meet face to face? In-person nutrition consultations in Mumbai with dietitian Irika Goyal, at a mutually convenient place agreed when you book.",
     h1: "In-person nutrition consultations at a mutually convenient place",
     lede: "Prefer to talk face to face? In-person sessions are held at a mutually convenient place, agreed when you book.",
     summary: "Face-to-face sessions in Mumbai.",
@@ -818,7 +857,7 @@ export const services: Service[] = [
     shortName: "Corporate",
     category: "formats",
     art: "people",
-    metaTitle: "Corporate Nutrition Workshops, Mumbai & Online",
+    metaTitle: "Corporate Nutrition Workshops, Mumbai & Online | Irika Goyal",
     metaDescription:
       "Practical, conversation-led nutrition workshops for teams — desk lunches, energy slumps, travel and festive season. Online or on-site in Mumbai.",
     h1: "Nutrition sessions your team will actually enjoy",

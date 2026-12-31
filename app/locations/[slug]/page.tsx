@@ -2,7 +2,9 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import ArtIcon from "@/components/brand/ArtIcon"
+import ConsultationSteps from "@/components/sections/ConsultationSteps"
 import CtaBand from "@/components/sections/CtaBand"
+import FeesStrip from "@/components/sections/FeesStrip"
 import HeroPortrait from "@/components/sections/HeroPortrait"
 import PageHero from "@/components/sections/PageHero"
 import FaqList from "@/components/ui-kit/FaqList"
@@ -12,7 +14,7 @@ import { getLocationBySlug, getNearbyLocations, isOnlineOnly, isWithinMumbai, lo
 import { getServiceBySlug } from "@/data/services"
 import { faqEntities, ids, pageMetadata, webPageJson } from "@/lib/seo"
 import { formatInr } from "@/lib/format"
-import { absoluteUrl, consultationFormat, contact, pricingPlans, serviceArea } from "@/lib/site"
+import { absoluteUrl, consultationFormat, contact, pricingPlans, serviceArea, startingFee } from "@/lib/site"
 import { waUrlForLocation } from "@/lib/whatsapp"
 
 interface Props {
@@ -25,23 +27,24 @@ export function generateStaticParams() {
   return locations.map((l) => ({ slug: l.slug }))
 }
 
+/** Titles are complete as written: Google shows the site name separately, so no suffix is added. */
 function copyFor(location: LocationInfo) {
-  const { name } = location
+  const { name, local } = location
   if (isOnlineOnly(location)) {
     return {
-      title: `Online Dietitian & Nutritionist for ${name}`,
-      h1: `An online dietitian for ${name}`,
-      description: `Looking for a dietitian in ${name}? Online video consultations with clinical dietitian Irika Goyal — Indian food-first plans for weight, PCOS, diabetes and more.`,
+      title: local?.title ?? `Online Dietitian & Nutritionist in ${name} | Irika Goyal`,
+      h1: `Your online dietitian in ${name}`,
+      description: local?.description ?? `Online dietitian in ${name}: video consultations and food-first plans with Irika Goyal. Programmes from ${startingFee}. Book on WhatsApp.`,
       lede: `Personalised nutrition care over video, from anywhere in ${name}. The same assessment, planning and follow-ups as in person — without the travel.`,
       eyebrow: "Online across India",
     }
   }
   if (location.slug === "mumbai") {
     return {
-      title: "Dietitian & Nutritionist in Mumbai",
+      title: local?.title ?? "Dietitian & Nutritionist in Mumbai | Irika Goyal",
       h1: "A dietitian for Mumbai life — online, or in person",
       description:
-        "Personalised nutrition consultations with clinical dietitian Irika Goyal in Mumbai — in person or online. Weight, PCOS, diabetes, gut health, pregnancy and more.",
+        `Clinical dietitian Irika Goyal in Mumbai, in person or online: weight, PCOS, diabetes, gut health and more. Programmes from ${startingFee}.`,
       lede: `${serviceArea.inPersonNote} Prefer not to travel? Online consultations give you the same personalised care from home or the office.`,
       eyebrow: "Mumbai",
     }
@@ -50,9 +53,11 @@ function copyFor(location: LocationInfo) {
   // sessions happen; Thane and Raigad areas keep "for".
   const within = isWithinMumbai(location)
   return {
-    title: location.local?.title ?? `Dietitian & Nutritionist ${within ? "in" : "for"} ${name}`,
+    title: local?.title ?? `Dietitian & Nutritionist ${within ? "in" : "for"} ${name} | Irika Goyal`,
     h1: within ? `Your dietitian in ${name}, online or in person` : `A dietitian for ${name}`,
-    description: `Looking for a dietitian in ${name}? Online consultations from home, or in-person sessions at a mutually convenient place, with clinical dietitian Irika Goyal.`,
+    description:
+      local?.description ??
+      `Dietitian ${within ? "in" : "for"} ${name}: meet Irika Goyal online or in person at a mutually convenient place. Programmes from ${startingFee}. Book on WhatsApp.`,
     lede: `Talk online from home in ${name}, or meet in person at a mutually convenient place, agreed when you book.`,
     eyebrow: location.district === "Thane" || location.district === "Raigad" ? "Mumbai region" : "Mumbai",
   }
@@ -72,8 +77,8 @@ function faqsFor(location: LocationInfo) {
       ...local,
       { question: `Can I consult a dietitian online from ${name}?`, answer: `Yes. Consultations happen over video, so you can join from home or work in ${name}. Your plan is shared digitally, and follow-ups happen online too.` },
       { question: "Which time zone are sessions in?", answer: `Sessions are scheduled in Indian Standard Time (IST), ${contact.hours}. You'll be offered slots to choose from when you message.` },
-      { question: "Will the plan suit my local food?", answer: `Yes. Plans are built around what you actually eat — including the dishes you cook at home in ${name}, eating out and festivals.` },
-      feesFaq,
+      { question: "Will the plan suit my local food?", answer: location.local?.foodAnswer ?? `Yes. Plans are built around what you actually eat — including the dishes you cook at home in ${name}, eating out and festivals.` },
+      { ...feesFaq, question: location.local?.feesQuestion ?? feesFaq.question },
     ]
   }
   return [
@@ -85,12 +90,21 @@ function faqsFor(location: LocationInfo) {
   ]
 }
 
+/** Suburbs are places within Mumbai; everything else here is a city (or satellite town) in India. */
+function areaServedFor(location: LocationInfo) {
+  const india = { "@type": "Country", name: "India" }
+  if (isWithinMumbai(location) && location.slug !== "mumbai") {
+    return { "@type": "Place", name: location.name, containedInPlace: { "@type": "City", name: "Mumbai", containedInPlace: india } }
+  }
+  return { "@type": "City", name: location.name, containedInPlace: india }
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const location = getLocationBySlug(slug)
   if (!location) return {}
   const copy = copyFor(location)
-  return pageMetadata({ title: copy.title, description: copy.description, path: `/locations/${slug}`, noindex: !location.indexable })
+  return pageMetadata({ title: copy.title, absoluteTitle: true, description: copy.description, path: `/locations/${slug}`, noindex: !location.indexable })
 }
 
 const DEFAULT_SERVICES = ["weight-loss", "pcos-diet", "diabetes-diet", "thyroid-diet", "gut-health", "pregnancy-nutrition", "heart-health", "sports-nutrition"]
@@ -132,7 +146,7 @@ export default async function LocationPage({ params }: Props) {
               name: `${online ? "Online nutrition consultations" : "Nutrition consultations"} for ${location.name}`,
               serviceType: "Nutrition counselling",
               provider: { "@id": ids.organization },
-              areaServed: { "@type": "City", name: location.name, containedInPlace: { "@type": "Country", name: "India" } },
+              areaServed: areaServedFor(location),
               availableChannel: [
                 { "@type": "ServiceChannel", name: "Online video consultation", serviceUrl: absoluteUrl("/services/online-consultation") },
                 ...(online ? [] : [{ "@type": "ServiceChannel", name: "In-person consultation at a mutually convenient place", serviceUrl: absoluteUrl("/services/offline-consultation") }]),
@@ -149,7 +163,7 @@ export default async function LocationPage({ params }: Props) {
             <WhatsAppIcon className="h-5 w-5" />
             {online ? "Book an online consultation" : "Ask about a consultation"}
           </a>
-          <Link href="/consultation" className="btn btn-ghost">
+          <Link href="/consultation" data-track="consultation_click" data-track-location={`location_${slug}`} className="btn btn-ghost">
             How it works
           </Link>
         </div>
@@ -191,7 +205,9 @@ export default async function LocationPage({ params }: Props) {
               <div className="mt-14 border-t border-cream/25 pt-10">
                 <h3 className="text-display-s text-butter">Areas in and around {location.name}</h3>
                 <p className="mt-2 max-w-2xl text-cream/85">
-                  Online sessions work from anywhere here; in-person sessions are at a mutually convenient place, agreed when you book.
+                  {online
+                    ? "Every session is over video, so the plan and follow-ups are the same wherever you are."
+                    : "Online sessions work from anywhere here; in-person sessions are at a mutually convenient place, agreed when you book."}
                 </p>
                 <div className="mt-6 grid gap-6 sm:grid-cols-2">
                   {location.local.neighbourhoods.map((g) => (
@@ -204,6 +220,25 @@ export default async function LocationPage({ params }: Props) {
               </div>
             )}
           </div>
+        </section>
+      )}
+
+      {location.local?.meals && (
+        <section aria-labelledby="meals-title" className="wrap pt-16 sm:pt-20">
+          <h2 id="meals-title" className="text-display-m">
+            Everyday {location.name} meals a plan can start from
+          </h2>
+          <p className="mt-3 max-w-2xl text-ink-soft">
+            Food ideas, not a prescription: your own portions and choices are worked out with you, around your health, medicines and appetite.
+          </p>
+          <dl className="mt-8 grid gap-4 sm:grid-cols-2">
+            {location.local.meals.map((m) => (
+              <div key={m.when} className="rounded-[1.5rem] border-2 border-ink/15 bg-paper p-6">
+                <dt className="font-display text-lg font-bold text-green">{m.when}</dt>
+                <dd className="mt-1 text-ink-soft">{m.ideas}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       )}
 
@@ -261,6 +296,25 @@ export default async function LocationPage({ params }: Props) {
           See all services
         </Link>
       </section>
+
+      {location.indexable && (
+        <>
+          {/* Shared copy, so only on pages with enough of their own; the rest link to /consultation. */}
+          {location.local?.faqs && (
+            <section aria-labelledby="loc-steps" className="bg-cream-deep py-16 sm:py-20">
+              <div className="wrap">
+                <h2 id="loc-steps" className="text-display-m">
+                  From first message to follow-up
+                </h2>
+                <div className="mt-8">
+                  <ConsultationSteps online={online} />
+                </div>
+              </div>
+            </section>
+          )}
+          <FeesStrip title={online ? "Online consultation packages and fees" : "Consultation packages and fees"} location={`location_${slug}`} />
+        </>
+      )}
 
       <section aria-labelledby="loc-faq" className="bg-paper py-16 sm:py-20">
         <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.4fr]">

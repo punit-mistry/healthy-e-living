@@ -6,13 +6,14 @@ import OnlineEnquiryForm from "@/components/contact/OnlineEnquiryForm"
 import ArticleCard from "@/components/sections/ArticleCard"
 import ConsultationSteps from "@/components/sections/ConsultationSteps"
 import CtaBand from "@/components/sections/CtaBand"
+import FeesStrip from "@/components/sections/FeesStrip"
 import PageHero from "@/components/sections/PageHero"
 import References from "@/components/sections/References"
 import FaqList from "@/components/ui-kit/FaqList"
 import JsonLd from "@/components/ui-kit/JsonLd"
 import WhatsAppIcon from "@/components/ui-kit/WhatsAppIcon"
 import { getArticlesBySlugs } from "@/data/articles"
-import { featuredMumbaiAreas } from "@/data/locations"
+import { isOnlineOnly, priorityAreas, priorityCities } from "@/data/locations"
 import { getRelatedServices, getServiceBySlug, serviceCategories, services, topicFor } from "@/data/services"
 import { faqEntities, ids, pageMetadata, webPageJson } from "@/lib/seo"
 import { absoluteUrl, consultationFormat, contact, person, serviceArea } from "@/lib/site"
@@ -32,7 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const service = getServiceBySlug(slug)
   if (!service) return {}
-  return pageMetadata({ title: service.metaTitle, description: service.metaDescription, path: `/services/${slug}`, ownImage: true })
+  return pageMetadata({
+    title: service.metaTitle,
+    absoluteTitle: service.metaTitle.endsWith("| Irika Goyal"),
+    description: service.metaDescription,
+    path: `/services/${slug}`,
+    ownImage: true,
+  })
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -106,7 +113,12 @@ export default async function ServicePage({ params }: Props) {
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="font-semibold">With</dt>
-                  <dd className="text-right text-ink-soft">{person.displayName}</dd>
+                  <dd className="text-right text-ink-soft">
+                    <Link href="/about" className="font-semibold text-green underline underline-offset-4">
+                      {person.displayName}
+                    </Link>
+                    , {person.jobTitle.toLowerCase()}
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -118,7 +130,7 @@ export default async function ServicePage({ params }: Props) {
             <WhatsAppIcon className="h-5 w-5" />
             Ask about {topic}
           </a>
-          <Link href="/consultation" className="btn btn-ghost">
+          <Link href="/consultation" data-track="consultation_click" data-track-location={`service_${slug}`} className="btn btn-ghost">
             How it works
           </Link>
         </div>
@@ -182,6 +194,23 @@ export default async function ServicePage({ params }: Props) {
         </ol>
       </section>
 
+      {/* What this consultation includes */}
+      {service.covers && (
+        <section aria-labelledby="covers-title" className="wrap pb-16 sm:pb-24">
+          <h2 id="covers-title" className="max-w-2xl text-display-m">
+            What your {topic} consultation includes
+          </h2>
+          <dl className="mt-8 grid gap-4 md:grid-cols-3">
+            {service.covers.map((c) => (
+              <div key={c.title} className="rounded-[1.5rem] border-2 border-ink/15 bg-paper p-6">
+                <dt className="font-display text-xl font-bold text-green">{c.title}</dt>
+                <dd className="mt-2 text-ink-soft">{c.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       {/* Online enquiry form */}
       {slug === "online-consultation" && (
         <section id="enquiry" aria-labelledby="enquiry-title" className="bg-mint py-16 sm:py-20">
@@ -213,6 +242,9 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </section>
       )}
+
+      {/* Programme fees (corporate sessions are quoted separately) */}
+      {slug !== "corporate-wellness" && <FeesStrip title="Programme fees" location={`service_${slug}`} />}
 
       {/* FAQ + sources */}
       <section aria-labelledby="service-faq-title" className="wrap py-16 sm:py-24">
@@ -278,21 +310,27 @@ export default async function ServicePage({ params }: Props) {
         </section>
       )}
 
-      {/* Area hubs: links service pages to the local pages that rank for "dietitian in <area>" */}
+      {/* Main area hubs and online cities; the full list stays on /locations */}
       {service.category !== "formats" && (
         <section aria-labelledby="areas-title" className="wrap pt-16">
           <h2 id="areas-title" className="text-display-s">
-            {service.shortName} support near you
+            {service.shortName} support, wherever you are
           </h2>
           <p className="mt-2 max-w-2xl text-ink-soft">Online from anywhere in India, or in person in Mumbai at a mutually convenient place.</p>
           <ul className="mt-5 flex flex-wrap gap-2">
-            {featuredMumbaiAreas.map((l) => (
+            {[...priorityAreas, ...priorityCities].map((l) => (
               <li key={l.slug}>
                 <Link href={`/locations/${l.slug}`} className="chip">
-                  Dietitian in {l.name}
+                  {l.name}
+                  {isOnlineOnly(l) ? " (online)" : ""}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/locations" className="chip">
+                All areas →
+              </Link>
+            </li>
             <li>
               <Link href="/services/online-consultation" className="chip">
                 Online across India →

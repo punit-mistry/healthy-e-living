@@ -14,7 +14,7 @@ import portraitFull from "@/public/images/irika-goyal-clinical-dietitian.jpg"
 
 const title = "About Irika Goyal, Clinical Dietitian"
 const description =
-  "Meet Irika Goyal — a clinical dietitian and nutritionist who builds personalised, evidence-based nutrition plans around real life and Indian food. Online and in Mumbai."
+  "Meet Irika Goyal, the clinical dietitian and nutritionist behind Health E Living: how she works, what she believes and how to consult her online or in Mumbai."
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/about" })
 
@@ -30,11 +30,17 @@ const beliefs = [
   { title: "Part of your care team", body: "Nutrition works alongside your doctor's treatment. I'll never ask you to stop medication or replace medical advice." },
 ]
 
+const standards = [
+  { title: "Sources you can check", body: "Service pages and articles list the guidelines they draw on. Articles I haven't reviewed yet say so.", href: "/medical-disclaimer#review", link: "How content is checked" },
+  { title: "Fees before you book", body: "Programme fees are published, and confirmed on WhatsApp before anything is booked.", href: "/pricing", link: "See the fees" },
+  { title: "Your details stay private", body: "What you share is used only to support your care. The website itself stores no messages or health information.", href: "/privacy", link: "Privacy policy" },
+]
+
 export default function AboutPage() {
   const claims = confirmedClaims()
   return (
     <>
-      <JsonLd data={webPageJson({ path: "/about", name: title, description, crumbs, type: "AboutPage", mainEntity: { "@id": ids.person } })} />
+      <JsonLd data={webPageJson({ path: "/about", name: title, description, crumbs, type: "ProfilePage", mainEntity: { "@id": ids.person } })} />
 
       <section className="relative overflow-hidden bg-cream">
         <div className="wrap pb-16 pt-8 sm:pt-10">
@@ -170,6 +176,23 @@ export default function AboutPage() {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section aria-labelledby="standards-title" className="wrap pb-20 sm:pb-24">
+        <h2 id="standards-title" className="text-display-s">
+          What you can hold me to
+        </h2>
+        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+          {standards.map((s) => (
+            <li key={s.href} className="flex flex-col rounded-3xl border-2 border-ink/10 bg-paper p-6">
+              <h3 className="text-xl">{s.title}</h3>
+              <p className="mt-2 flex-1 text-ink-soft">{s.body}</p>
+              <Link href={s.href} className="mt-4 self-start font-semibold text-green underline underline-offset-4">
+                {s.link}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <InstagramStrip headingId="about-instagram" />

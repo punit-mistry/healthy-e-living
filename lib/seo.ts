@@ -188,7 +188,7 @@ interface WebPageInput {
   name: string
   description: string
   crumbs?: Crumb[]
-  type?: "WebPage" | "AboutPage" | "ContactPage" | "FAQPage" | "CollectionPage" | "MedicalWebPage"
+  type?: "WebPage" | "AboutPage" | "ProfilePage" | "ContactPage" | "FAQPage" | "CollectionPage" | "MedicalWebPage"
   extra?: Json[]
   mainEntity?: Json
   about?: Json

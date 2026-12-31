@@ -24,15 +24,23 @@ export interface LocalContent {
   tips: { title: string; body: string }[]
   /** Service slugs to feature, when local search demand differs from the default. */
   services?: string[]
-  /** Title override (without the site suffix, ≤ 47 characters) for areas with specific search demand. */
+  /** Full title override (≤ 60 characters, no site suffix is added) for areas with specific search demand. */
   title?: string
+  /** Meta description override (≤ 160 characters). */
+  description?: string
+  /** Everyday meals from this region that a plan can start from. Food ideas only — no health claims. */
+  meals?: { when: string; ideas: string }[]
+  /** Replaces the standard "Will the plan suit my local food?" answer on online city pages. */
+  foodAnswer?: string
+  /** Replaces the standard "How much does it cost?" question (the answer always comes from lib/site). */
+  feesQuestion?: string
   /** Well-known localities in the area, grouped (e.g. by West/East). Geography only — no claims. */
   neighbourhoods?: { label: string; places: string[] }[]
   /** Questions that only make sense for this area, shown before the standard ones. */
   faqs?: Faq[]
   /** Geographically closest areas, listed first under "Nearby areas". */
   nearby?: string[]
-  /** When this area's copy last changed meaningfully (YYYY-MM-DD), for the sitemap. */
+  /** Set when this area's copy changes meaningfully after LOCATIONS_UPDATED in app/sitemap.ts (YYYY-MM-DD). */
   updated?: string
 }
 
@@ -107,6 +115,7 @@ const rows: [slug: string, name: string, district: District, parent?: string][] 
 const local: Record<string, LocalContent> = {
   /* ---------------------------------------------------- Mumbai region */
   mumbai: {
+    title: "Dietitian & Nutritionist in Mumbai | In Person & Online",
     intro: "Mumbai runs on long commutes, packed calendars and some of the best street food in the country. Your plan should work with that, not against it.",
     tips: [
       { title: "Long commutes", body: "Hours on the train or in traffic make meal timing tricky. We plan portable breakfasts and snacks — and a dabba that actually travels well." },
@@ -116,6 +125,13 @@ const local: Record<string, LocalContent> = {
     ],
   },
   borivali: {
+    title: "Dietitian & Nutritionist in Borivali | Online & In Person",
+    meals: [
+      { when: "Breakfast", ideas: "Methi thepla with dahi, or poha with peanuts and peas" },
+      { when: "Dabba lunch", ideas: "Rotli or poli, dal or usal, shaak and a kachumber that travels well" },
+      { when: "On the train home", ideas: "Roasted chana, khakhra or a piece of fruit" },
+      { when: "Dinner", ideas: "Varan-bhaat with bhaji, or moong dal khichdi with kadhi" },
+    ],
     intro: "Borivali mornings often start with a walk near Sanjay Gandhi National Park and end with a long ride home on the Western line. Good nutrition here means fitting around both.",
     tips: [
       { title: "Walkers and early risers", body: "If your day starts with a walk or a workout, we plan what to have before (if anything) and a breakfast that actually refuels you afterwards." },
@@ -131,9 +147,12 @@ const local: Record<string, LocalContent> = {
       { question: "Do you see clients from both Borivali West and Borivali East?", answer: "Yes. Online sessions work from anywhere in Borivali West or East, and for in-person sessions we agree a mutually convenient place when you book." },
     ],
     nearby: ["dahisar", "kandivali", "kandivali-west", "kandivali-east", "malad", "mira-road", "bhayander", "goregaon"],
-    updated: "2026-12-12",
   },
   kandivali: {
+    // Family angle keeps this hub distinct from /locations/kandivali-west and -east.
+    title: "Dietitian in Kandivali for Family Meal Plans | Irika Goyal",
+    description:
+      "One plan for the whole family: dietitian Irika Goyal sees Kandivali East and West clients online, or in person at a mutually convenient place. Book on WhatsApp.",
     intro: "Kandivali is busy family territory — school runs, tuition timings and a commute for most of the household. The best plan is one the whole family can share.",
     tips: [
       { title: "Family-first meals", body: "One kitchen, several needs. We make one menu work for a diabetic parent, a growing child and you, rather than cooking three separate meals." },
@@ -149,7 +168,6 @@ const local: Record<string, LocalContent> = {
       { question: "Do you see clients from both Kandivali West and East?", answer: "Yes. Online sessions work from anywhere in Kandivali, and for in-person sessions we agree a mutually convenient place when you book." },
     ],
     nearby: ["kandivali-west", "kandivali-east", "borivali", "malad", "dahisar", "goregaon", "andheri", "mira-road"],
-    updated: "2026-12-12",
   },
   "kandivali-west": {
     intro: "From Charkop's residential sectors to the evening food stalls around Mahavir Nagar, Kandivali West is busy, family-centred and full of temptation after dark.",
@@ -159,8 +177,11 @@ const local: Record<string, LocalContent> = {
       { title: "Link Road commutes", body: "Traffic-heavy drives and long rides make meal timing slip. We plan breakfasts and snacks that travel well." },
     ],
     neighbourhoods: [{ label: "Kandivali West", places: ["Charkop", "Mahavir Nagar", "Dahanukarwadi", "Irani Wadi"] }],
+    faqs: [
+      { question: "Is there a clinic in Kandivali West?", answer: "There's no walk-in clinic. In-person sessions are held at a mutually convenient place, agreed when you book, and online sessions work from home in Charkop, Mahavir Nagar or anywhere else." },
+      { question: "We eat out most weekends. Does the plan allow for that?", answer: "Yes. Tell Irika where and how often you usually eat out. The plan is built around those evenings, so you know how the rest of the day can look rather than starting again on Monday." },
+    ],
     nearby: ["kandivali", "kandivali-east", "borivali", "malad", "dahisar", "goregaon"],
-    updated: "2026-12-12",
   },
   "kandivali-east": {
     intro: "Kandivali East's townships — Thakur Village, Lokhandwala Township and around — mix college students, young professionals and families along the Western Express Highway.",
@@ -186,7 +207,6 @@ const local: Record<string, LocalContent> = {
       { question: "I work late or night shifts. Can sessions fit around that?", answer: "Sessions run Monday to Saturday, by appointment, online or in person at a mutually convenient place — and the plan itself is built around your shift timings rather than a nine-to-five day." },
     ],
     nearby: ["kandivali", "goregaon", "borivali", "andheri", "andheri-west", "kandivali-west", "kandivali-east", "dahisar"],
-    updated: "2026-12-12",
   },
   goregaon: {
     intro: "From studio shoots to office towers along the highway, Goregaon keeps unusual hours. Nutrition needs to flex with your schedule.",
@@ -197,6 +217,7 @@ const local: Record<string, LocalContent> = {
     ],
   },
   andheri: {
+    title: "Dietitian & Nutritionist in Andheri | Online & In Person",
     intro: "Andheri is Mumbai at full speed — the Metro, the airport, media offices and cafés that stay open late. We plan for a life that rarely slows down.",
     tips: [
       { title: "Late nights", body: "Late shoots, late meetings and late dinners are common. We plan lighter evening meals and smarter snacks that don't wreck your sleep." },
@@ -212,7 +233,6 @@ const local: Record<string, LocalContent> = {
       { question: "Do you see clients from both Andheri West and Andheri East?", answer: "Yes. Online sessions work from anywhere in Andheri, and for in-person sessions we agree a mutually convenient place when you book." },
     ],
     nearby: ["andheri-west", "goregaon", "bandra", "malad", "powai", "kandivali"],
-    updated: "2026-12-12",
   },
   dahisar: {
     intro: "At Mumbai's northern edge, Dahisar mixes family homes with long commutes into the city. Your plan needs to work from your own kitchen.",
@@ -229,6 +249,11 @@ const local: Record<string, LocalContent> = {
       { title: "Weekend eating out", body: "Weekend outings are part of family life. We plan for them so they fit the week rather than reset it." },
       { title: "Online or in Mumbai", body: "Online sessions save the commute; in-person sessions are held in Mumbai if you prefer to meet." },
     ],
+    faqs: [
+      { question: "Is there a nutritionist I can meet in Mira Road?", answer: "There's no clinic in Mira Road. Most people here choose online video sessions; if you'd rather meet, in-person sessions are held in Mumbai at a mutually convenient place, agreed when you book." },
+      { question: "I leave early and get home late. When would we talk?", answer: "Sessions run Monday to Saturday, by appointment. Message with the times that suit your commute and you'll get available slots to choose from. Follow-ups usually take 20–30 minutes." },
+    ],
+    nearby: ["bhayander", "dahisar", "borivali", "kandivali", "kandivali-west", "thane"],
   },
   bhayander: {
     intro: "From the fishing villages of Uttan to busy station markets, Bhayander's kitchens range from fresh seafood to strictly vegetarian and Jain homes. Plans here have to respect both.",
@@ -271,9 +296,16 @@ const local: Record<string, LocalContent> = {
     ],
     neighbourhoods: [{ label: "Andheri West", places: ["Lokhandwala", "Versova", "Four Bungalows", "Seven Bungalows", "Oshiwara", "D N Nagar"] }],
     nearby: ["andheri", "goregaon", "bandra", "malad"],
-    updated: "2026-12-12",
   },
   kharghar: {
+    title: "Online Nutritionist & Dietitian in Kharghar | Irika Goyal",
+    description:
+      "Nutritionist for Kharghar families, online from home: weight, diabetes, PCOS and support alongside cancer care, with Irika Goyal. Book on WhatsApp.",
+    faqs: [
+      { question: "Can I meet a nutritionist in person in Kharghar?", answer: "Sessions for Kharghar are usually online, because in-person consultations are held in Mumbai at a mutually convenient place. The assessment, plan and follow-ups are the same either way." },
+      { question: "Can a family member join, or book for someone in treatment?", answer: "Yes. Caregivers are welcome to join the call or to message first. Nutrition support during treatment always works alongside the oncology team and hospital dietitian, never in place of them." },
+    ],
+    nearby: ["navi-mumbai", "powai", "thane", "mumbai"],
     intro: "Kharghar's planned sectors, Central Park and the hills around Pandavkada make it easy to stay active. It's also home to a major cancer treatment and research centre, so many families here are looking for nutrition support during treatment.",
     tips: [
       { title: "Support during cancer treatment", body: "If you or a family member is in treatment, nutrition can help with appetite, weight and side effects — always alongside the oncology team. See cancer nutrition support." },
@@ -292,7 +324,9 @@ const local: Record<string, LocalContent> = {
     ],
     // Search Console shows Navi Mumbai demand is almost all condition + city
     // (PCOD, diabetic diet, weight loss, cancer), so the title and FAQs lead with it.
-    title: "Navi Mumbai Dietitian for PCOD & Diabetes",
+    title: "Navi Mumbai Dietitian for PCOD & Diabetes | Irika Goyal",
+    description:
+      "PCOD, diabetes and weight-loss diet plans for Navi Mumbai with dietitian Irika Goyal: online, or in person at a mutually convenient place. Book on WhatsApp.",
     neighbourhoods: [{ label: "Across Navi Mumbai", places: ["Vashi", "Sanpada", "Nerul", "Seawoods", "Belapur", "Kharghar", "Airoli", "Ghansoli", "Koparkhairane"] }],
     faqs: [
       { question: "Can I get a PCOD / PCOS diet plan from Navi Mumbai?", answer: "Yes. PCOS nutrition support is available online from anywhere in Navi Mumbai, with follow-ups on video. The plan is built around your symptoms, your goals and the food you already cook, alongside your gynaecologist's care — see the PCOS nutrition page for how it works." },
@@ -300,7 +334,6 @@ const local: Record<string, LocalContent> = {
       { question: "Is nutrition support available during cancer treatment?", answer: "Yes, always alongside your oncology team. Nutrition can help with appetite, weight and treatment side effects. Online sessions save tiring journeys during treatment; see cancer nutrition support for details." },
     ],
     nearby: ["kharghar", "thane", "powai", "mumbai"],
-    updated: "2026-12-12",
   },
 
   /* ------------------------------------------------ Indian cities (online) */
@@ -353,14 +386,45 @@ const local: Record<string, LocalContent> = {
     ],
   },
   kolkata: {
+    // Queries seen here are about consultations, packages and thyroid (docs/seo/KEYWORD-MAPPING.md).
+    title: "Online Dietitian in Kolkata | Diet Plans & Packages",
+    description:
+      "Diet consultation for Kolkata, online: Bengali food-based plans with clinical dietitian Irika Goyal. 1, 3 and 6 month packages. Book on WhatsApp.",
+    services: ["thyroid-diet", "weight-loss", "diabetes-diet", "pcos-diet", "gut-health", "heart-health", "pregnancy-nutrition", "online-consultation"],
+    meals: [
+      { when: "Breakfast", ideas: "Chirer pulao with vegetables and peanuts, or ruti with chholar dal" },
+      { when: "Lunch", ideas: "Bhaat, musur dal, shukto or a seasonal torkari, and machher jhol" },
+      { when: "Evening", ideas: "Muri with boiled chhola, cucumber, onion and a little mustard oil" },
+      { when: "Dinner", ideas: "Ruti with a vegetable torkari and dimer jhol; chhanar dalna on niramish days" },
+    ],
+    foodAnswer:
+      "Yes. Bhaat, dal, maach, shaak and torkari are the starting point, and niramish days, puja feasts and mishti are planned for. You'll go through what you cook and like in the first session.",
+    feesQuestion: "What diet packages are available in Kolkata, and what do they cost?",
+    faqs: [
+      { question: "Is there a clinic in Kolkata?", answer: "No. Irika is based in Mumbai, and consultations for Kolkata are online, over video. The first consultation usually takes 45–60 minutes and follow-ups 20–30 minutes." },
+      { question: "Can I get a thyroid diet consultation from Kolkata?", answer: "Yes, online. Keep your latest thyroid report and the name and timing of your tablet handy. The plan fits meals around your medicine and routine, and works alongside your doctor, who decides on treatment and dose." },
+    ],
     intro: "Fish and rice, puchka on the go and sweets for every occasion — Kolkata's food culture is a joy. Online consultations help you keep it in balance.",
     tips: [
       { title: "Fish and rice", body: "Fish is a great source of protein. We balance it with vegetables and sensible rice portions." },
       { title: "Mishti, mindfully", body: "Rosogolla and sandesh are part of celebrations — we plan for them rather than banning them." },
       { title: "Festival season", body: "Durga Puja brings days of feasting. We plan the weeks around it so the festival can be fully enjoyed." },
+      { title: "Office days", body: "If lunch comes from a canteen in Sector V or a stall near Dalhousie, we plan around what's actually there rather than an ideal dabba." },
     ],
   },
   pune: {
+    title: "Online Dietitian & Nutritionist in Pune | Irika Goyal",
+    meals: [
+      { when: "Breakfast", ideas: "Kanda poha with peanuts and sprouted matki, or thalipeeth with dahi" },
+      { when: "Lunch", ideas: "Varan-bhaat or jowar bhakri with pithla, a bhaji and koshimbir" },
+      { when: "Mess or PG dinner", ideas: "Poli, usal or dal, bhaji and dahi from the usual thali" },
+      { when: "Trek mornings", ideas: "A banana and peanut chikki to carry, with breakfast waiting at the base" },
+    ],
+    foodAnswer: "Yes. Poha, bhakri, usal and mess thalis are all workable. If you live in a hostel or PG, share the mess menu and the plan is built from that.",
+    faqs: [
+      { question: "Do you see clients in person in Pune?", answer: "No, Pune consultations are online over video. If you're visiting Mumbai and would like to meet, ask when you book: in-person sessions are held there at a mutually convenient place." },
+      { question: "I'm a student with a small budget and no kitchen. Can this still work?", answer: "Yes. Tell Irika what your mess or PG serves and what you can keep in your room. The plan works from those meals, with a few simple additions from the local shop." },
+    ],
     intro: "Students, IT professionals and weekend trekkers make Pune an active, busy city. Online consultations fit around lectures, shifts and Sinhagad mornings.",
     tips: [
       { title: "Student and PG eating", body: "Mess food and late-night snacks are common. We work with what's available and add simple upgrades." },
@@ -385,6 +449,20 @@ const local: Record<string, LocalContent> = {
     ],
   },
   lucknow: {
+    title: "Online Dietitian in Lucknow | Personalised Diet Plans",
+    description:
+      "Online dietitian for Lucknow: personalised plans around Awadhi home food, with video consultations by clinical dietitian Irika Goyal. Book on WhatsApp.",
+    meals: [
+      { when: "Breakfast", ideas: "Besan cheela with green chutney and dahi, or dalia with vegetables" },
+      { when: "Lunch", ideas: "Arhar dal, roti or rice, a seasonal sabzi such as lauki or parwal, and salad" },
+      { when: "Evening", ideas: "Roasted makhana or chana; matar chaat made at home in winter" },
+      { when: "Dinner", ideas: "Vegetable tehri with raita, or roti with a home-style kebab and salad" },
+    ],
+    foodAnswer: "Yes. Everyday dal, sabzi and tehri make up most of the plan, and kebabs, biryani and chaat are given a place in the week instead of being banned.",
+    faqs: [
+      { question: "Is there a clinic in Lucknow?", answer: "No. Consultations for Lucknow are online, over video, with Irika in Mumbai. You can join from home or work, and your plan is shared digitally." },
+      { question: "My parents need help too. Can they join the call?", answer: "Yes, family members are welcome, and it helps when the person who cooks is there. If a parent needs a plan of their own, mention it when you message so the right amount of time is set aside." },
+    ],
     intro: "Awadhi kebabs, biryani and chaat give Lucknow one of India's richest food cultures. Online consultations help you enjoy it without the guilt.",
     tips: [
       { title: "Kebabs and biryani", body: "We look at portions, frequency and what to pair with rich Awadhi dishes." },
@@ -393,6 +471,24 @@ const local: Record<string, LocalContent> = {
     ],
   },
   chandigarh: {
+    title: "Online Dietitian in Chandigarh & Punjab | Irika Goyal",
+    description:
+      "Online dietitian for Chandigarh, Mohali, Panchkula and all of Punjab: plans around Punjabi home food with Irika Goyal. Book on WhatsApp.",
+    meals: [
+      { when: "Breakfast", ideas: "Gobhi or paneer paratha on the tawa with dahi, or besan cheela with chutney" },
+      { when: "Lunch", ideas: "Rajma-chawal or kadhi with a sabzi and plenty of salad" },
+      { when: "Evening", ideas: "Roasted chana, or salted chaas in summer" },
+      { when: "Dinner", ideas: "Roti with sarson ka saag or palak paneer in winter; dal with lauki or tinda in summer" },
+    ],
+    foodAnswer: "Yes. Parathas, rajma, saag, paneer and dahi stay on the table. The work is in portions, pairings and how often, decided around your routine.",
+    neighbourhoods: [
+      { label: "Tricity", places: ["Chandigarh", "Mohali", "Panchkula", "Zirakpur"] },
+      { label: "Across Punjab", places: ["Ludhiana", "Amritsar", "Jalandhar", "Patiala", "Bathinda"] },
+    ],
+    faqs: [
+      { question: "Do you offer online consultations elsewhere in Punjab?", answer: "Yes. Sessions are over video, so it makes no difference whether you're in Chandigarh, Ludhiana, Amritsar or a smaller town. You need a phone or laptop and a reasonably stable connection." },
+      { question: "Is there a clinic in Chandigarh?", answer: "No. Irika is based in Mumbai and works with people in Chandigarh and Punjab online. Fees, booking and follow-ups are all arranged on WhatsApp." },
+    ],
     intro: "Lassi, paneer and generous Punjabi meals — alongside morning walks at Sukhna Lake. Chandigarh makes an active, well-fed life easy. Online consultations help you balance it.",
     tips: [
       { title: "Dairy-rich diets", body: "Paneer, curd and lassi provide good protein and calcium; we look at portions and added sugar." },
@@ -435,7 +531,9 @@ export function isOnlineOnly(location: LocationInfo): boolean {
   return location.district === "India"
 }
 
-export function getNearbyLocations(location: LocationInfo, count = 8): LocationInfo[] {
+// Online cities show all of each other (count 11); with fewer, the last few in
+// the list — Lucknow and Chandigarh among them — were never linked.
+export function getNearbyLocations(location: LocationInfo, count = isOnlineOnly(location) ? 11 : 8): LocationInfo[] {
   // Hand-picked closest areas first (local.nearby), then indexable areas, then the rest.
   const closest = location.local?.nearby ?? []
   const rank = (l: LocationInfo) => {
@@ -449,4 +547,14 @@ export function getNearbyLocations(location: LocationInfo, count = 8): LocationI
 }
 
 export const featuredMumbaiAreas = locations.filter((l) => l.indexable && !isOnlineOnly(l))
+
+/**
+ * Short list for service pages: the area hubs plus the online cities people
+ * search from most (Search Console, Dec 2026). Everything else is one click
+ * away on /locations.
+ */
+export const priorityAreas = ["mumbai", "borivali", "kandivali", "kandivali-west", "malad", "andheri", "mira-road", "thane", "navi-mumbai", "kharghar"]
+  .map(getLocationBySlug)
+  .filter((l) => l !== undefined)
+export const priorityCities = ["kolkata", "lucknow", "pune", "chandigarh"].map(getLocationBySlug).filter((l) => l !== undefined)
 export const featuredCities = locations.filter((l) => l.indexable && isOnlineOnly(l))

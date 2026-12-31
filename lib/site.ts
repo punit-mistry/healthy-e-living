@@ -7,6 +7,8 @@
  * them — see docs/client-verification.md.
  */
 
+import { formatInr } from "./format"
+
 export const site = {
   name: "Health E Living with Irika Goyal",
   shortName: "Health E Living",
@@ -102,7 +104,7 @@ export function absoluteUrl(path = "/"): string {
  * offer so it can be honoured by hand. Set `active: false` to retire it.
  */
 export const diwaliOffer = {
-  active: true,
+  active: false,
   label: "Diwali special",
   title: "One-time consultation",
   regularPrice: 2000,
@@ -122,9 +124,12 @@ export const diwaliOffer = {
   ],
 } as const
 
-/** Programme fees, as given by the client. Shown on the home and consultation pages. */
+/** Programme fees, as given by the client. Every page that shows a fee reads it from here. */
 export const pricingPlans = [
   { id: "1-month", name: "1 month", price: 3500, blurb: "A focused start: build the plan and see how it fits your week." },
   { id: "3-month", name: "3 months", price: 10000, blurb: "Time to settle new habits, with regular follow-ups.", popular: true },
   { id: "6-month", name: "6 months", price: 18000, blurb: "The full journey, for lasting change and steady support." },
 ] as const
+
+/** The lowest programme fee, for "from ₹…" mentions. */
+export const startingFee = formatInr(Math.min(...pricingPlans.map((p) => p.price)))

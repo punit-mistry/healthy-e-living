@@ -37,7 +37,7 @@ Status key: 🔴 blocks relaunch · 🟠 should confirm before relaunch · 🟢 
 | 17 | 🔴 **In-person location** | "In Mumbai — exact location shared when you book" | No address is published, and none should be invented. If there's a fixed clinic, share the address to unlock a Google Business Profile and LocalBusiness markup |
 | 18 | 🟠 Online clients outside India | "Across India and abroad" | The old site said "across India and internationally". Confirm |
 | 19 | 🟢 Languages | Structured data lists English and Hindi | Confirm (and add Marathi/Gujarati etc. if relevant) |
-| 20 | 🟠 Fees | Not shown anywhere; "shared on WhatsApp before you book" | Fine as is. Publish prices only if the client wants to |
+| 20 | 🟠 Fees | ₹3,500 / ₹10,000 / ₹18,000 for 1, 3 and 6 months, shown on the pricing, home, FAQ, area and service pages and in search descriptions | Confirm they are current and the same online and in person. Change them once, in `lib/site.ts` → `pricingPlans` |
 
 ## 4. Services
 
